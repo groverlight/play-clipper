@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Play Clipper</title>
-<meta name="pc-build" content="1795814540">
+<meta name="pc-build" content="1795969342">
 <script src="./vendor/react.production.min.js"></script>
 <script src="./vendor/react-dom.production.min.js"></script>
 <script src="./support.js"></script>
@@ -1958,6 +1958,13 @@ class Component extends DCLogic {
     // no clip opens on a crowd / close-up / graphic: if the first frames aren't the field, start where the field shot begins (before the snap)
     const S = this.samples || [], ST = this._ssT && this._ssT.length === S.length ? this._ssT : (this._ssT = S.map(x => x.t));
     const fieldAt = (t) => { let lo = 0, hi = ST.length; while (lo < hi) { const m = (lo + hi) >> 1; if (ST[m] < t) lo = m + 1; else hi = m; } const w = S.slice(lo, lo + 5); return w.length ? w.reduce((a, x) => a + x.g, 0) / w.length >= 0.4 : true; };
+    // the clock is stopped at the placed snap and starts from that same value a few seconds later → the snap is THAT start (a stopped clock starts on the snap; an incomplete pass would keep it stopped well past 10s). Clemson offense 23 (Q2 6:07): snap 5s early on the set, clip ended right after the real snap
+    { const rd = (t) => { const r = this.bug[this.bkey(Math.round(t))]; return r && r.s != null && (r.q == null) ? r : (r && r.s != null ? r : null); };
+      for (let i = 0; i < fin.length; i++) { const c = fin[i], pk = P[c.id]; if (c.est || !pk || pk.pat || pk.clkEnd || /kickoff|punt|extra point|field goal/i.test((pk.type || '') + ' ' + ((pk.sum && pk.sum.result) || ''))) continue;
+        const a = rd(c.snap - 1), b = rd(c.snap + 1); if (!a || !b || a.s !== b.s) continue; let ts = null;
+        for (let sec = Math.ceil(c.snap) + 1; sec <= c.snap + 10; sec++) { const z = rd(sec - 1), y = rd(sec); if (!y) continue; if (y.s !== a.s) { if (z && z.s === a.s && y.s < a.s && y.s >= a.s - 3) ts = sec - 0.5; break; } }
+        if (ts == null) continue; const w = this.wideSnap(ts - 3, ts + 0.8, true), t = w != null && w > c.snap + 0.5 ? w : ts - 0.4;
+        if (fin.some((o, jj) => jj !== i && !o.est && Math.abs(o.snap - t) < 6)) continue; fin[i] = this.reclip(c, t); } }
     // snap on a close-up / crowd shot just after the wide set ended (≤3s): the snap is in that wide shot — its set→motion, else the moment it cut away (Clemson defense 52: cut to close-ups at the snap; offense 56: false start in a red-zone shot, green only ~0.4)
     { const G = (j) => S[j].g >= 0.38 && !S[j].c && !S[j].c0 && !S[j].soft; for (let i = 0; i < fin.length; i++) { const c = fin[i], pk = P[c.id]; if (c.est || fieldAt(c.snap) || !pk || pk.pat || /kickoff|punt|extra point|field goal/i.test((pk.type || '') + ' ' + ((pk.sum && pk.sum.result) || ''))) continue; let j = Math.min(ST.length - 1, (() => { let lo = 0, hi = ST.length; while (lo < hi) { const m = (lo + hi) >> 1; if (ST[m] < c.snap) lo = m + 1; else hi = m; } return lo; })()); let e = j; while (e > 0 && !G(e) && S[e].t > c.snap - 5) e--; if (!G(e) || S[e].t <= c.snap - 5) continue;   /* ≤5s: the camera can pan off the field with a run to the sideline (Clemson defense 02) */ const pvS = fin.reduce((m, o, jj) => jj !== i && !o.est && o.snap < c.snap ? Math.max(m, o.snap) : m, -1e9); let b = e; while (b > 0 && G(b - 1) && S[b - 1].t > Math.max(S[e].t - 15, pvS + 6)) b--; if (S[e].t - S[b].t < 2) continue;
       let quiet = null, w = null; for (let k = b; k <= e; k++) { const x = S[k]; if (x.m < 6) { if (quiet == null) quiet = x.t; } else if (x.m >= 8) { if (quiet != null && x.t - quiet >= 1.5) w = x.t - 0.3; quiet = null; } } if (quiet != null && S[e].t - quiet >= 0.5) w = S[e].t - 0.1; if (w == null) w = S[e].t - 0.1;
