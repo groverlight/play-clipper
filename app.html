@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Play Clipper</title>
-<meta name="pc-build" content="1796216121">
+<meta name="pc-build" content="1796216232">
 <script src="./vendor/react.production.min.js"></script>
 <script src="./vendor/react-dom.production.min.js"></script>
 <script src="./support.js"></script>
@@ -12,11 +12,13 @@
 <body>
 <x-dc>
 <helmet><style>
-body{margin:0;background:#161615;font-family:Helvetica,'Helvetica Neue',Arial,sans-serif;color:#eceae6;-webkit-font-smoothing:antialiased}
+:root{--g121211:#121211;--g161615:#161615;--g191917:#191917;--g1a1a19:#1a1a19;--g1c1c1a:#1c1c1a;--g232321:#232321;--g242422:#242422;--g282826:#282826;--g2a2a28:#2a2a28;--g2e2e2b:#2e2e2b;--g2f2f2c:#2f2f2c;--g30302d:#30302d;--g33332f:#33332f;--g3a3936:#3a3936;--g3a3a37:#3a3a37;--g4a4945:#4a4945;--g4a4a46:#4a4a46;--g5a5955:#5a5955;--g6a6863:#6a6863;--g77756f:#77756f;--g8b8984:#8b8984;--g9a9893:#9a9893;--ga3a19c:#a3a19c;--gc9c7c2:#c9c7c2;--gcfcdc8:#cfcdc8;--geceae6:#eceae6}
+:root[data-theme="light"]{--g121211:#fcfcfb;--g161615:#f8f8f7;--g191917:#f5f5f3;--g1a1a19:#f4f4f3;--g1c1c1a:#f2f2f0;--g232321:#ebebe9;--g242422:#eaeae8;--g282826:#e6e6e4;--g2a2a28:#e4e4e2;--g2e2e2b:#e0e0dd;--g2f2f2c:#dfdfdc;--g30302d:#dededb;--g33332f:#dcdcd8;--g3a3936:#d5d4d1;--g3a3a37:#d4d4d1;--g4a4945:#c6c5c1;--g4a4a46:#c4c4c0;--g5a5955:#b5b4b0;--g6a6863:#a7a5a0;--g77756f:#9a9892;--g8b8984:#85837e;--g9a9893:#75736e;--ga3a19c:#6c6a65;--gc9c7c2:#45433e;--gcfcdc8:#3f3d38;--geceae6:#201e1a}
+body{margin:0;background:var(--g161615);font-family:Helvetica,'Helvetica Neue',Arial,sans-serif;color:var(--geceae6);-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box}
 button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
 ::-webkit-scrollbar{display:none}
-input::placeholder{color:#8b8984}
+input::placeholder{color:var(--g8b8984)}
 .caps{font-size:11px;line-height:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ellip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -26,33 +28,33 @@ input::placeholder{color:#8b8984}
 <video ref="{{ anaRef }}" style="position:fixed;left:0;bottom:0;width:64px;height:36px;opacity:0.01;pointer-events:none;z-index:-1"></video>
 
 <!-- ============ HEADER ============ -->
-<header style="flex:0 0 56px;height:56px;display:flex;align-items:center;gap:24px;padding:0 24px;border-bottom:1px solid #2a2a28;position:relative;z-index:30">
+<header style="flex:0 0 56px;height:56px;display:flex;align-items:center;gap:24px;padding:0 24px;border-bottom:1px solid var(--g2a2a28);position:relative;z-index:30">
   <div style="display:flex;align-items:center;gap:8px;flex:none">
-    <svg width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#e8a35a"></rect><rect x="5" y="7" width="2" height="10" rx="1" fill="#161615"></rect><path d="M9.5 7.6v8.8c0 .5.5.8 1 .5l6.6-4.4c.4-.3.4-.8 0-1.1l-6.6-4.3c-.5-.3-1 0-1 .5z" fill="#161615"></path></svg>
+    <svg width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#e8a35a"></rect><rect x="5" y="7" width="2" height="10" rx="1" fill="#161615"></rect><path d="M9.5 7.6v8.8c0 .5.5.8 1 .5l6.6-4.4c.4-.3.4-.8 0-1.1l-6.6-4.3c-.5-.3-1 0-1 .5z" fill="var(--g161615)"></path></svg>
     <span style="font-size:15px;line-height:21px;font-weight:700">Play Clipper</span>
   </div>
-  <span style="width:1px;height:24px;background:#2a2a28;flex:none"></span>
+  <span style="width:1px;height:24px;background:var(--g2a2a28);flex:none"></span>
   <div style="display:flex;align-items:center;gap:24px;flex:none">
-    <button onClick="{{ toggleSched }}" style="height:36px;display:flex;align-items:center;gap:8px;padding:0 8px 0 16px;border-radius:6px;border:1px solid {{ schedBtnBorder }};background:{{ schedBtnBg }};font-size:13px;line-height:18px;color:#a3a19c;cursor:pointer" style-hover="border-color:#77756f">Schedule<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 4.5l3 3 3-3" stroke="#a3a19c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+    <button onClick="{{ toggleSched }}" style="height:36px;display:flex;align-items:center;gap:8px;padding:0 8px 0 16px;border-radius:6px;border:1px solid {{ schedBtnBorder }};background:{{ schedBtnBg }};font-size:13px;line-height:18px;color:var(--ga3a19c);cursor:pointer" style-hover="border-color:var(--g77756f)">Schedule<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 4.5l3 3 3-3" stroke="var(--ga3a19c)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
     <sc-if value="{{ hasScore }}" hint-placeholder-val="{{ true }}">
     <div style="display:flex;align-items:center;gap:24px">
       <div style="display:flex;align-items:center;gap:8px">
         <img src="{{ away.logo }}" alt="" style="width:20px;height:20px;object-fit:contain">
         <div style="display:flex;flex-direction:column">
-          <span style="display:flex;align-items:baseline;gap:4px;white-space:nowrap"><sc-if value="{{ away.hasRank }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;line-height:17px;color:#8b8984">{{ away.rank }}</span></sc-if><span style="font-size:15px;line-height:21px;font-weight:700;color:{{ away.nameColor }}">{{ away.abbr }}</span></span>
-          <span class="num" style="font-size:12px;line-height:17px;color:#8b8984;white-space:nowrap">{{ away.rec }}</span>
+          <span style="display:flex;align-items:baseline;gap:4px;white-space:nowrap"><sc-if value="{{ away.hasRank }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;line-height:17px;color:var(--g8b8984)">{{ away.rank }}</span></sc-if><span style="font-size:15px;line-height:21px;font-weight:700;color:{{ away.nameColor }}">{{ away.abbr }}</span></span>
+          <span class="num" style="font-size:12px;line-height:17px;color:var(--g8b8984);white-space:nowrap">{{ away.rec }}</span>
         </div>
         <span class="num" style="font-size:20px;line-height:24px;font-weight:700;min-width:24px;text-align:right;color:{{ away.scoreColor }}">{{ away.score }}</span>
       </div>
       <div style="display:flex;flex-direction:column;align-items:center;min-width:36px">
-        <span class="caps" style="color:#a3a19c;white-space:nowrap">{{ gStatus }}</span>
-        <span class="num" style="font-size:12px;line-height:17px;color:#8b8984;white-space:nowrap">{{ gDate }}</span>
+        <span class="caps" style="color:var(--ga3a19c);white-space:nowrap">{{ gStatus }}</span>
+        <span class="num" style="font-size:12px;line-height:17px;color:var(--g8b8984);white-space:nowrap">{{ gDate }}</span>
       </div>
       <div style="display:flex;align-items:center;gap:8px">
         <span class="num" style="font-size:20px;line-height:24px;font-weight:700;min-width:24px;color:{{ home.scoreColor }}">{{ home.score }}</span>
         <div style="display:flex;flex-direction:column;align-items:flex-end">
-          <span style="display:flex;align-items:baseline;gap:4px;white-space:nowrap"><sc-if value="{{ home.hasRank }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;line-height:17px;color:#8b8984">{{ home.rank }}</span></sc-if><span style="font-size:15px;line-height:21px;font-weight:700;color:{{ home.nameColor }}">{{ home.abbr }}</span></span>
-          <span class="num" style="font-size:12px;line-height:17px;color:#8b8984;white-space:nowrap">{{ home.rec }}</span>
+          <span style="display:flex;align-items:baseline;gap:4px;white-space:nowrap"><sc-if value="{{ home.hasRank }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;line-height:17px;color:var(--g8b8984)">{{ home.rank }}</span></sc-if><span style="font-size:15px;line-height:21px;font-weight:700;color:{{ home.nameColor }}">{{ home.abbr }}</span></span>
+          <span class="num" style="font-size:12px;line-height:17px;color:var(--g8b8984);white-space:nowrap">{{ home.rec }}</span>
         </div>
         <img src="{{ home.logo }}" alt="" style="width:20px;height:20px;object-fit:contain">
       </div>
@@ -62,70 +64,71 @@ input::placeholder{color:#8b8984}
   </div>
 
   <!-- search -->
-  <div onClick="{{ focusSearch }}" style="flex:1 1 0;min-width:200px;height:40px;display:flex;align-items:center;gap:8px;padding:0 16px;border-radius:8px;background:#121211;border:1px solid {{ searchBorder }};cursor:text">
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none"><circle cx="7" cy="7" r="4.5" stroke="#a3a19c" stroke-width="1.5"></circle><path d="M10.5 10.5L13 13" stroke="#a3a19c" stroke-width="1.5" stroke-linecap="round"></path></svg>
+  <div onClick="{{ focusSearch }}" style="flex:1 1 0;min-width:200px;height:40px;display:flex;align-items:center;gap:8px;padding:0 16px;border-radius:8px;background:var(--g121211);border:1px solid {{ searchBorder }};cursor:text">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:none"><circle cx="7" cy="7" r="4.5" stroke="var(--ga3a19c)" stroke-width="1.5"></circle><path d="M10.5 10.5L13 13" stroke="var(--ga3a19c)" stroke-width="1.5" stroke-linecap="round"></path></svg>
     <sc-if value="{{ showChip }}" hint-placeholder-val="{{ false }}">
-      <span onClick="{{ editChip }}" style="height:24px;display:flex;align-items:center;gap:8px;padding:0 8px 0 12px;border-radius:12px;background:#3a3a37;white-space:nowrap;cursor:pointer;flex:none;max-width:60%">
+      <span onClick="{{ editChip }}" style="height:24px;display:flex;align-items:center;gap:8px;padding:0 8px 0 12px;border-radius:12px;background:var(--g3a3a37);white-space:nowrap;cursor:pointer;flex:none;max-width:60%">
         <span class="ellip" style="font-size:13px;line-height:18px;font-weight:700">{{ q }}</span>
-        <span class="num" style="font-size:13px;line-height:18px;color:#a3a19c">{{ chipCount }}</span>
-        <button onClick="{{ clearSearch }}" aria-label="Clear search" style="width:16px;height:16px;display:flex;align-items:center;justify-content:center;border:none;background:none;padding:0;cursor:pointer"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="#a3a19c" stroke-width="1.5" stroke-linecap="round"></path></svg></button>
+        <span class="num" style="font-size:13px;line-height:18px;color:var(--ga3a19c)">{{ chipCount }}</span>
+        <button onClick="{{ clearSearch }}" aria-label="Clear search" style="width:16px;height:16px;display:flex;align-items:center;justify-content:center;border:none;background:none;padding:0;cursor:pointer"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="var(--ga3a19c)" stroke-width="1.5" stroke-linecap="round"></path></svg></button>
       </span>
       <span style="flex:1 1 0"></span>
     </sc-if>
     <sc-if value="{{ showInput }}" hint-placeholder-val="{{ true }}">
-      <input ref="{{ searchRef }}" value="{{ q }}" onChange="{{ onQ }}" onKeyDown="{{ onQKey }}" onFocus="{{ onQFocus }}" onBlur="{{ onQBlur }}" placeholder="Search plays, players, tags, or ask a question" style="flex:1 1 0;min-width:0;height:100%;background:none;border:none;outline:none;font-size:13px;line-height:18px;color:#eceae6;padding:0">
-      <sc-if value="{{ hasQText }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearSearch }}" aria-label="Clear search" style="width:16px;height:16px;display:flex;align-items:center;justify-content:center;border:none;background:none;padding:0;cursor:pointer;flex:none"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="#a3a19c" stroke-width="1.5" stroke-linecap="round"></path></svg></button></sc-if>
-      <sc-if value="{{ noQText }}" hint-placeholder-val="{{ true }}"><span style="flex:none;padding:0 4px;border-radius:4px;background:#1c1c1a;font-size:12px;line-height:17px;color:#8b8984">/</span></sc-if>
+      <input ref="{{ searchRef }}" value="{{ q }}" onChange="{{ onQ }}" onKeyDown="{{ onQKey }}" onFocus="{{ onQFocus }}" onBlur="{{ onQBlur }}" placeholder="Search plays, players, tags, or ask a question" style="flex:1 1 0;min-width:0;height:100%;background:none;border:none;outline:none;font-size:13px;line-height:18px;color:var(--geceae6);padding:0">
+      <sc-if value="{{ hasQText }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearSearch }}" aria-label="Clear search" style="width:16px;height:16px;display:flex;align-items:center;justify-content:center;border:none;background:none;padding:0;cursor:pointer;flex:none"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="var(--ga3a19c)" stroke-width="1.5" stroke-linecap="round"></path></svg></button></sc-if>
+      <sc-if value="{{ noQText }}" hint-placeholder-val="{{ true }}"><span style="flex:none;padding:0 4px;border-radius:4px;background:var(--g1c1c1a);font-size:12px;line-height:17px;color:var(--g8b8984)">/</span></sc-if>
     </sc-if>
   </div>
 
   <sc-if value="{{ showProg }}" hint-placeholder-val="{{ false }}">
     <div title="{{ scanTip }}" style="flex:none;width:208px;display:flex;flex-direction:column;gap:4px">
-      <span class="num" style="display:flex;justify-content:space-between;gap:8px;font-size:12px;line-height:17px;color:#a3a19c;white-space:nowrap"><span>{{ progLabel }}</span><span style="color:#eceae6;font-weight:700">{{ progPct }}</span></span>
-      <span style="height:4px;border-radius:2px;background:#3a3936;overflow:hidden"><span style="display:block;height:100%;width:{{ progW }};background:#e8a35a;transition:width .5s ease"></span></span>
+      <span class="num" style="display:flex;justify-content:space-between;gap:8px;font-size:12px;line-height:17px;color:var(--ga3a19c);white-space:nowrap"><span>{{ progLabel }}</span><span style="color:var(--geceae6);font-weight:700">{{ progPct }}</span></span>
+      <span style="height:4px;border-radius:2px;background:var(--g3a3936);overflow:hidden"><span style="display:block;height:100%;width:{{ progW }};background:#e8a35a;transition:width .5s ease"></span></span>
     </div>
   </sc-if>
-  <sc-if value="{{ readyMsg }}" hint-placeholder-val="{{ false }}"><span style="flex:none;height:32px;display:flex;align-items:center;padding:0 16px;border-radius:16px;background:#1c1c1a;font-size:13px;line-height:18px;font-weight:700;color:#eceae6;white-space:nowrap">All clips ready</span></sc-if>
-  <sc-if value="{{ showReview }}" hint-placeholder-val="{{ false }}"><button onClick="{{ nextFlag }}" title="Clips the self-check couldn't fix · jump to the next one" style="flex:none;height:32px;display:flex;align-items:center;gap:8px;padding:0 16px;border:none;border-radius:16px;background:#1c1c1a;color:#eceae6;font-size:13px;line-height:18px;font-weight:700;cursor:pointer;white-space:nowrap" style-hover="background:#2a2a28"><span style="width:8px;height:8px;border-radius:50%;background:#e8503a"></span>{{ reviewTxt }}</button></sc-if>
-  <sc-if value="{{ copiedMsg }}" hint-placeholder-val="{{ false }}"><span style="flex:none;height:32px;display:flex;align-items:center;padding:0 16px;border-radius:16px;background:#1c1c1a;font-size:13px;line-height:18px;font-weight:700;color:#eceae6;white-space:nowrap">Clip report copied · paste it in the chat</span></sc-if>
-  <button onClick="{{ copyReport }}" title="Copy clip report" aria-label="Copy clip report" style="flex:none;width:32px;height:32px;border-radius:50%;background:#3a3a37;border:none;padding:0;cursor:pointer" style-hover="background:#4a4a46"></button>
+  <sc-if value="{{ readyMsg }}" hint-placeholder-val="{{ false }}"><span style="flex:none;height:32px;display:flex;align-items:center;padding:0 16px;border-radius:16px;background:var(--g1c1c1a);font-size:13px;line-height:18px;font-weight:700;color:var(--geceae6);white-space:nowrap">All clips ready</span></sc-if>
+  <sc-if value="{{ showReview }}" hint-placeholder-val="{{ false }}"><button onClick="{{ nextFlag }}" title="Clips the self-check couldn't fix · jump to the next one" style="flex:none;height:32px;display:flex;align-items:center;gap:8px;padding:0 16px;border:none;border-radius:16px;background:var(--g1c1c1a);color:var(--geceae6);font-size:13px;line-height:18px;font-weight:700;cursor:pointer;white-space:nowrap" style-hover="background:var(--g2a2a28)"><span style="width:8px;height:8px;border-radius:50%;background:#e8503a"></span>{{ reviewTxt }}</button></sc-if>
+  <sc-if value="{{ copiedMsg }}" hint-placeholder-val="{{ false }}"><span style="flex:none;height:32px;display:flex;align-items:center;padding:0 16px;border-radius:16px;background:var(--g1c1c1a);font-size:13px;line-height:18px;font-weight:700;color:var(--geceae6);white-space:nowrap">Clip report copied · paste it in the chat</span></sc-if>
+  <button onClick="{{ toggleTheme }}" title="{{ themeTitle }}" aria-label="{{ themeTitle }}" style="flex:none;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:transparent;border:1px solid var(--g2a2a28);color:var(--ga3a19c);padding:0;cursor:pointer" style-hover="color:var(--geceae6);border-color:var(--g3a3a37)"><sc-if value="{{ isLight }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.5 9.6A5.5 5.5 0 0 1 6.4 2.5a5.5 5.5 0 1 0 7.1 7.1Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg></sc-if><sc-if value="{{ isDark }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.4"></circle><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg></sc-if></button>
+  <button onClick="{{ copyReport }}" title="Copy clip report" aria-label="Copy clip report" style="flex:none;width:32px;height:32px;border-radius:50%;background:var(--g3a3a37);border:none;padding:0;cursor:pointer" style-hover="background:var(--g4a4a46)"></button>
 
   <!-- schedule menu -->
   <sc-if value="{{ schedOpen }}" hint-placeholder-val="{{ false }}">
-  <div style="position:absolute;left:192px;top:54px;width:592px;max-height:calc(100dvh - 72px);overflow-y:auto;background:#1c1c1a;border:1px solid #2a2a28;border-radius:12px;padding:8px;box-shadow:0 16px 48px rgba(0,0,0,.5);z-index:40">
+  <div style="position:absolute;left:192px;top:54px;width:592px;max-height:calc(100dvh - 72px);overflow-y:auto;background:var(--g1c1c1a);border:1px solid var(--g2a2a28);border-radius:12px;padding:8px;box-shadow:0 16px 48px rgba(0,0,0,.5);z-index:40">
     <div style="height:48px;display:flex;align-items:center;gap:8px;padding:0 8px">
       <img src="{{ sched.logo }}" alt="" style="width:24px;height:24px;object-fit:contain">
       <span style="font-size:15px;line-height:21px;font-weight:700;white-space:nowrap">{{ sched.name }}</span>
-      <span style="font-size:13px;line-height:18px;color:#a3a19c;white-space:nowrap">{{ sched.sub }}</span>
+      <span style="font-size:13px;line-height:18px;color:var(--ga3a19c);white-space:nowrap">{{ sched.sub }}</span>
       <span style="flex:1 1 0"></span>
-      <select value="{{ season }}" onChange="{{ onSeason }}" style="height:32px;padding:0 8px;border-radius:6px;background:#1c1c1a;border:1px solid #3a3a37;font-size:13px;color:#eceae6;cursor:pointer">
+      <select value="{{ season }}" onChange="{{ onSeason }}" style="height:32px;padding:0 8px;border-radius:6px;background:var(--g1c1c1a);border:1px solid var(--g3a3a37);font-size:13px;color:var(--geceae6);cursor:pointer">
         <sc-for list="{{ seasons }}" as="y" hint-placeholder-count="3"><option value="{{ y }}">{{ y }}</option></sc-for>
       </select>
     </div>
-    <div class="caps" style="height:32px;display:flex;align-items:center;padding:0 8px;color:#8b8984;border-bottom:1px solid #2a2a28">
+    <div class="caps" style="height:32px;display:flex;align-items:center;padding:0 8px;color:var(--g8b8984);border-bottom:1px solid var(--g2a2a28)">
       <span style="width:96px">Date</span><span style="width:184px">Opponent</span><span style="width:112px">Result</span><span style="width:72px">W-L</span><span style="width:96px">Video</span>
     </div>
-    <sc-if value="{{ schedEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:16px 8px;font-size:13px;color:#8b8984">{{ schedMsg }}</div></sc-if>
+    <sc-if value="{{ schedEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:16px 8px;font-size:13px;color:var(--g8b8984)">{{ schedMsg }}</div></sc-if>
     <sc-for list="{{ schedRows }}" as="r" hint-placeholder-count="6">
-    <div onClick="{{ r.open }}" style="height:40px;display:flex;align-items:center;padding:0 8px;border-radius:6px;background:{{ r.bg }};opacity:{{ r.op }};cursor:{{ r.cursor }}" style-hover="background:#232321">
-      <span class="num" style="width:96px;font-size:13px;line-height:18px;color:#a3a19c;white-space:nowrap">{{ r.dateTxt }}</span>
+    <div onClick="{{ r.open }}" style="height:40px;display:flex;align-items:center;padding:0 8px;border-radius:6px;background:{{ r.bg }};opacity:{{ r.op }};cursor:{{ r.cursor }}" style-hover="background:var(--g232321)">
+      <span class="num" style="width:96px;font-size:13px;line-height:18px;color:var(--ga3a19c);white-space:nowrap">{{ r.dateTxt }}</span>
       <span style="width:184px;display:flex;align-items:center;gap:8px;min-width:0">
-        <span style="width:16px;font-size:13px;color:#a3a19c">{{ r.at }}</span>
+        <span style="width:16px;font-size:13px;color:var(--ga3a19c)">{{ r.at }}</span>
         <img src="{{ r.logo }}" alt="" style="width:16px;height:16px;object-fit:contain;flex:none">
-        <sc-if value="{{ r.hasRank }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#8b8984">{{ r.rank }}</span></sc-if>
+        <sc-if value="{{ r.hasRank }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:var(--g8b8984)">{{ r.rank }}</span></sc-if>
         <span class="ellip" style="font-size:13px;line-height:18px;font-weight:700">{{ r.opp }}</span>
       </span>
       <span class="num" style="width:112px;display:flex;gap:8px;font-size:13px;line-height:18px;white-space:nowrap"><sc-if value="{{ r.hasWL }}" hint-placeholder-val="{{ true }}"><span style="font-weight:700;color:{{ r.wlColor }}">{{ r.wl }}</span></sc-if><span style="color:{{ r.scoreColor }}">{{ r.score }}</span></span>
-      <span class="num" style="width:72px;font-size:13px;line-height:18px;color:#a3a19c;white-space:nowrap">{{ r.rec }}</span>
+      <span class="num" style="width:72px;font-size:13px;line-height:18px;color:var(--ga3a19c);white-space:nowrap">{{ r.rec }}</span>
       <span style="width:96px;display:flex;align-items:center">
         <sc-if value="{{ r.canUpload }}" hint-placeholder-val="{{ false }}">
           <label onClick="{{ stopProp }}" style="height:24px;display:flex;align-items:center;gap:4px;padding:0 12px 0 8px;border-radius:12px;background:#e8a35a;color:#161615;font-size:12px;line-height:17px;font-weight:700;cursor:pointer;white-space:nowrap"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 9V2M3 5l3-3 3 3M2 10h8" stroke="#161615" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>Upload<input type="file" accept="video/*,.mkv" onChange="{{ r.upload }}" style="display:none"></label>
         </sc-if>
         <sc-if value="{{ r.hasVideo }}" hint-placeholder-val="{{ false }}">
-          <button onClick="{{ r.open }}" title="Video uploaded · open this game" style="height:24px;display:flex;align-items:center;gap:4px;padding:0 12px 0 8px;border:none;border-radius:12px;background:#2a2a28;color:#a3a19c;font-size:12px;line-height:17px;font-weight:700;cursor:pointer;white-space:nowrap" style-hover="background:#3a3a37;color:#eceae6"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="1.5" y="3" width="6.5" height="6" rx="1" stroke="currentColor" stroke-width="1.3"></rect><path d="M8 5.2l2.5-1.4v4.4L8 6.8" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"></path></svg>Uploaded</button>
+          <button onClick="{{ r.open }}" title="Video uploaded · open this game" style="height:24px;display:flex;align-items:center;gap:4px;padding:0 12px 0 8px;border:none;border-radius:12px;background:var(--g2a2a28);color:var(--ga3a19c);font-size:12px;line-height:17px;font-weight:700;cursor:pointer;white-space:nowrap" style-hover="background:var(--g3a3a37);color:var(--geceae6)"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="1.5" y="3" width="6.5" height="6" rx="1" stroke="currentColor" stroke-width="1.3"></rect><path d="M8 5.2l2.5-1.4v4.4L8 6.8" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"></path></svg>Uploaded</button>
         </sc-if>
         <sc-if value="{{ r.scanning }}" hint-placeholder-val="{{ false }}">
-          <span style="display:flex;flex-direction:column;gap:4px;width:96px"><span class="num" style="font-size:12px;line-height:17px;color:#a3a19c">Scanning {{ r.pct }}</span><span style="height:4px;border-radius:2px;background:#3a3936;overflow:hidden"><span style="display:block;height:100%;width:{{ r.pct }};background:#e8a35a"></span></span></span>
+          <span style="display:flex;flex-direction:column;gap:4px;width:96px"><span class="num" style="font-size:12px;line-height:17px;color:var(--ga3a19c)">Scanning {{ r.pct }}</span><span style="height:4px;border-radius:2px;background:var(--g3a3936);overflow:hidden"><span style="display:block;height:100%;width:{{ r.pct }};background:#e8a35a"></span></span></span>
         </sc-if>
       </span>
     </div>
@@ -134,44 +137,44 @@ input::placeholder{color:#8b8984}
   </sc-if>
 </header>
 <sc-if value="{{ schedOpen }}" hint-placeholder-val="{{ false }}"><div onClick="{{ toggleSched }}" style="position:fixed;inset:56px 0 0 0;background:rgba(10,10,9,.6);z-index:20"></div></sc-if>
-<sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}"><div style="flex:none;padding:8px 24px;font-size:13px;color:#f08a6a;border-bottom:1px solid #2a2a28">{{ error }}</div></sc-if>
+<sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}"><div style="flex:none;padding:8px 24px;font-size:13px;color:#f08a6a;border-bottom:1px solid var(--g2a2a28)">{{ error }}</div></sc-if>
 
 <!-- ============ CLIPS + PANEL ============ -->
 <div style="flex:0 0 auto;display:flex;padding:16px 0 0;position:relative">
   <div style="flex:1 1 0;min-width:0;position:relative;height:{{ rowH }}">
-    <sc-if value="{{ noPlays }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:#8b8984">{{ emptyMsg }}</div></sc-if>
+    <sc-if value="{{ noPlays }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--g8b8984)">{{ emptyMsg }}</div></sc-if>
     <div ref="{{ rowRef }}" onScroll="{{ onRowScroll }}" style="height:100%;display:flex;align-items:flex-start;gap:32px;overflow-x:auto;overflow-y:hidden;padding:0 calc(50% - {{ cardHalf }});scrollbar-width:none;scroll-snap-type:x mandatory">
       <sc-for list="{{ cards }}" as="c" hint-placeholder-count="3">
       <div data-ci="{{ c.ci }}" onClickCapture="{{ c.focus }}" style="flex:0 0 {{ cardW }};width:{{ cardW }};position:relative;display:flex;flex-direction:column;gap:8px;scroll-snap-align:center;opacity:{{ c.op }};transition:opacity .3s ease;cursor:{{ c.cursor }}">
         <div style="display:flex;flex-direction:column;gap:4px;height:49px;padding-right:{{ c.padR }}">
           <div style="display:flex;align-items:baseline;gap:8px;white-space:nowrap;min-width:0">
-            <sc-if value="{{ c.hasDown }}" hint-placeholder-val="{{ true }}"><span style="font-size:15px;line-height:21px;font-weight:700">{{ c.down }}</span><span style="font-size:15px;line-height:21px;color:#a3a19c">{{ c.spotTxt }}</span></sc-if>
-            <span class="num ellip" style="font-size:13px;line-height:18px;color:#8b8984">{{ c.meta }}</span>
+            <sc-if value="{{ c.hasDown }}" hint-placeholder-val="{{ true }}"><span style="font-size:15px;line-height:21px;font-weight:700">{{ c.down }}</span><span style="font-size:15px;line-height:21px;color:var(--ga3a19c)">{{ c.spotTxt }}</span></sc-if>
+            <span class="num ellip" style="font-size:13px;line-height:18px;color:var(--g8b8984)">{{ c.meta }}</span>
           </div>
           <span class="ellip" style="font-size:20px;line-height:24px;font-weight:700">{{ c.title }}</span>
         </div>
         <sc-if value="{{ c.isCur }}" hint-placeholder-val="{{ false }}">
           <div style="position:absolute;right:0;top:17px;display:flex;align-items:center;gap:16px">
             <sc-if value="{{ hasNav }}" hint-placeholder-val="{{ false }}">
-              <div style="height:32px;display:flex;align-items:center;border-radius:16px;background:#1c1c1a">
-                <button onClick="{{ navPrev }}" aria-label="Previous match" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:none;background:none;cursor:pointer;padding:0;border-radius:16px" style-hover="background:#2a2a28"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M7.5 3L4.5 6l3 3" stroke="#eceae6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+              <div style="height:32px;display:flex;align-items:center;border-radius:16px;background:var(--g1c1c1a)">
+                <button onClick="{{ navPrev }}" aria-label="Previous match" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:none;background:none;cursor:pointer;padding:0;border-radius:16px" style-hover="background:var(--g2a2a28)"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M7.5 3L4.5 6l3 3" stroke="var(--geceae6)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
                 <span class="num" style="font-size:13px;line-height:18px;font-weight:700;white-space:nowrap">{{ navTxt }}</span>
-                <button onClick="{{ navNext }}" aria-label="Next match" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:none;background:none;cursor:pointer;padding:0;border-radius:16px" style-hover="background:#2a2a28"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4.5 3l3 3-3 3" stroke="#eceae6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+                <button onClick="{{ navNext }}" aria-label="Next match" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:none;background:none;cursor:pointer;padding:0;border-radius:16px" style-hover="background:var(--g2a2a28)"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4.5 3l3 3-3 3" stroke="var(--geceae6)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
               </div>
             </sc-if>
-            <button onClick="{{ openComments }}" style="height:32px;display:flex;align-items:center;gap:8px;padding:0 16px;border-radius:16px;border:none;background:{{ cPillBg }};cursor:pointer;font-size:13px;line-height:18px;font-weight:700;color:#a3a19c;white-space:nowrap" style-hover="background:#2a2a28"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 3.5h9v6h-5l-2.5 2v-2h-1.5z" stroke="#a3a19c" stroke-width="1.3" stroke-linejoin="round"></path></svg>{{ cPillTxt }}</button>
+            <button onClick="{{ openComments }}" style="height:32px;display:flex;align-items:center;gap:8px;padding:0 16px;border-radius:16px;border:none;background:{{ cPillBg }};cursor:pointer;font-size:13px;line-height:18px;font-weight:700;color:var(--ga3a19c);white-space:nowrap" style-hover="background:var(--g2a2a28)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 3.5h9v6h-5l-2.5 2v-2h-1.5z" stroke="var(--ga3a19c)" stroke-width="1.3" stroke-linejoin="round"></path></svg>{{ cPillTxt }}</button>
           </div>
         </sc-if>
-        <div onClick="{{ c.togglePlay }}" onMouseEnter="{{ c.enter }}" onMouseLeave="{{ c.leave }}" style="position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#1c1c1a;cursor:pointer">
+        <div onClick="{{ c.togglePlay }}" onMouseEnter="{{ c.enter }}" onMouseLeave="{{ c.leave }}" style="position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--g1c1c1a);cursor:pointer">
           <sc-if value="{{ c.hasThumb }}" hint-placeholder-val="{{ false }}"><img ref="{{ c.imgRef }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></sc-if>
-          <sc-if value="{{ c.noClip }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:#8b8984">{{ c.noClipTxt }}</div></sc-if>
-          <sc-if value="{{ c.noThumb }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:#8b8984">{{ c.noThumbTxt }}</div></sc-if>
-          <sc-if value="{{ c.canSnap }}" hint-placeholder-val="{{ false }}"><button onClick="{{ c.snapPng }}" title="Save screenshot" aria-label="Save screenshot" style="position:absolute;top:8px;right:8px;z-index:6;width:32px;height:32px;border:none;border-radius:8px;background:rgba(20,20,19,.82);color:#eceae6;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg></button></sc-if>
+          <sc-if value="{{ c.noClip }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--g8b8984)">{{ c.noClipTxt }}</div></sc-if>
+          <sc-if value="{{ c.noThumb }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--g8b8984)">{{ c.noThumbTxt }}</div></sc-if>
+          <sc-if value="{{ c.canSnap }}" hint-placeholder-val="{{ false }}"><button onClick="{{ c.snapPng }}" title="Save screenshot" aria-label="Save screenshot" style="position:absolute;top:8px;right:8px;z-index:6;width:32px;height:32px;border:none;border-radius:8px;background:rgba(20,20,19,.82);color:var(--geceae6);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg></button></sc-if>
         </div>
         <div style="height:36px;display:flex;align-items:flex-start;gap:32px;visibility:{{ c.belowVis }}">
-          <span class="clamp2" title="{{ c.descTip }}" style="flex:1 1 0;max-width:400px;font-size:13px;line-height:18px;color:#a3a19c">{{ c.desc }}</span>
+          <span class="clamp2" title="{{ c.descTip }}" style="flex:1 1 0;max-width:400px;font-size:13px;line-height:18px;color:var(--ga3a19c)">{{ c.desc }}</span>
           <span style="flex:0 1 auto;display:flex;gap:8px;overflow:hidden;min-width:0">
-            <sc-for list="{{ c.tags }}" as="g" hint-placeholder-count="3"><button onClick="{{ g.pick }}" style="flex:none;height:27px;padding:0 8px;border-radius:4px;background:#121211;border:1px solid #2a2a28;font-size:12px;line-height:17px;color:#a3a19c;white-space:nowrap;cursor:pointer" style-hover="border-color:#77756f;color:#eceae6">#{{ g.label }}</button></sc-for>
+            <sc-for list="{{ c.tags }}" as="g" hint-placeholder-count="3"><button onClick="{{ g.pick }}" style="flex:none;height:27px;padding:0 8px;border-radius:4px;background:var(--g121211);border:1px solid var(--g2a2a28);font-size:12px;line-height:17px;color:var(--ga3a19c);white-space:nowrap;cursor:pointer" style-hover="border-color:var(--g77756f);color:var(--geceae6)">#{{ g.label }}</button></sc-for>
           </span>
         </div>
       </div>
@@ -181,36 +184,36 @@ input::placeholder{color:#8b8984}
 
   <!-- side panel -->
   <sc-if value="{{ panelOpen }}" hint-placeholder-val="{{ false }}">
-  <div style="position:absolute;right:24px;top:16px;z-index:5;width:360px;height:{{ rowH }};background:#1c1c1a;border-radius:12px;display:flex;flex-direction:column;overflow:hidden;box-shadow:-16px 0 32px rgba(10,10,9,.6)">
+  <div style="position:absolute;right:24px;top:16px;z-index:5;width:360px;height:{{ rowH }};background:var(--g1c1c1a);border-radius:12px;display:flex;flex-direction:column;overflow:hidden;box-shadow:-16px 0 32px rgba(10,10,9,.6)">
     <div style="flex:none;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 16px">
       <span style="font-size:15px;line-height:21px;font-weight:700">{{ panelTitle }}</span>
-      <button onClick="{{ closePanel }}" aria-label="Close panel" style="width:32px;height:32px;margin-right:-8px;display:flex;align-items:center;justify-content:center;border:none;background:none;border-radius:6px;cursor:pointer;padding:0" style-hover="background:#2a2a28"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="#a3a19c" stroke-width="1.5" stroke-linecap="round"></path></svg></button>
+      <button onClick="{{ closePanel }}" aria-label="Close panel" style="width:32px;height:32px;margin-right:-8px;display:flex;align-items:center;justify-content:center;border:none;background:none;border-radius:6px;cursor:pointer;padding:0" style-hover="background:var(--g2a2a28)"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="var(--ga3a19c)" stroke-width="1.5" stroke-linecap="round"></path></svg></button>
     </div>
 
     <sc-if value="{{ isSearchPanel }}" hint-placeholder-val="{{ true }}">
       <div style="flex:none;padding:0 16px 16px">
-        <div style="height:40px;display:flex;padding:4px;border-radius:8px;background:#121211">
+        <div style="height:40px;display:flex;padding:4px;border-radius:8px;background:var(--g121211)">
           <sc-for list="{{ scopeTabs }}" as="s" hint-placeholder-count="2"><button onClick="{{ s.pick }}" style="flex:1 1 0;border:none;border-radius:6px;background:{{ s.bg }};color:{{ s.fg }};font-size:13px;line-height:18px;font-weight:{{ s.fw }};cursor:pointer">{{ s.label }}</button></sc-for>
         </div>
       </div>
       <div style="flex:1 1 0;min-height:0;overflow-y:auto;padding:0 16px 16px">
         <sc-if value="{{ showSuggest }}" hint-placeholder-val="{{ true }}">
-          <div class="caps" style="color:#8b8984;padding:8px 0">Popular in this game</div>
+          <div class="caps" style="color:var(--g8b8984);padding:8px 0">Popular in this game</div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 16px">
-            <sc-for list="{{ popular }}" as="g" hint-placeholder-count="6"><button onClick="{{ g.pick }}" style="height:27px;padding:0 8px;border-radius:4px;background:#121211;border:1px solid #2a2a28;font-size:12px;line-height:17px;color:#a3a19c;white-space:nowrap;cursor:pointer" style-hover="border-color:#77756f;color:#eceae6">#{{ g.label }}</button></sc-for>
+            <sc-for list="{{ popular }}" as="g" hint-placeholder-count="6"><button onClick="{{ g.pick }}" style="height:27px;padding:0 8px;border-radius:4px;background:var(--g121211);border:1px solid var(--g2a2a28);font-size:12px;line-height:17px;color:var(--ga3a19c);white-space:nowrap;cursor:pointer" style-hover="border-color:var(--g77756f);color:var(--geceae6)">#{{ g.label }}</button></sc-for>
           </div>
-          <div class="caps" style="color:#8b8984;padding:8px 0">Try</div>
-          <sc-for list="{{ tries }}" as="g" hint-placeholder-count="4"><button onClick="{{ g.pick }}" style="width:100%;height:34px;display:flex;align-items:center;gap:8px;padding:0;border:none;background:none;font-size:13px;line-height:18px;color:#a3a19c;text-align:left;cursor:pointer" style-hover="color:#eceae6"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" style="flex:none"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" stroke="#8b8984" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ g.label }}</button></sc-for>
+          <div class="caps" style="color:var(--g8b8984);padding:8px 0">Try</div>
+          <sc-for list="{{ tries }}" as="g" hint-placeholder-count="4"><button onClick="{{ g.pick }}" style="width:100%;height:34px;display:flex;align-items:center;gap:8px;padding:0;border:none;background:none;font-size:13px;line-height:18px;color:var(--ga3a19c);text-align:left;cursor:pointer" style-hover="color:var(--geceae6)"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" style="flex:none"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" stroke="var(--g8b8984)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ g.label }}</button></sc-for>
         </sc-if>
         <sc-if value="{{ showResults }}" hint-placeholder-val="{{ false }}">
-          <div style="display:flex;align-items:baseline;gap:8px;padding:0 0 8px"><span style="font-size:15px;line-height:21px;font-weight:700">{{ resTitle }}</span><span class="num" style="font-size:13px;line-height:18px;color:#a3a19c">{{ resSub }}</span></div>
-          <sc-if value="{{ hasResMsg }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;line-height:18px;color:#a3a19c;padding:8px 0">{{ resMsg }}</div></sc-if>
+          <div style="display:flex;align-items:baseline;gap:8px;padding:0 0 8px"><span style="font-size:15px;line-height:21px;font-weight:700">{{ resTitle }}</span><span class="num" style="font-size:13px;line-height:18px;color:var(--ga3a19c)">{{ resSub }}</span></div>
+          <sc-if value="{{ hasResMsg }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;line-height:18px;color:var(--ga3a19c);padding:8px 0">{{ resMsg }}</div></sc-if>
           <sc-for list="{{ results }}" as="r" hint-placeholder-count="5">
-          <button onClick="{{ r.go }}" style="width:100%;height:56px;display:flex;align-items:center;gap:16px;padding:0 8px;margin:0 -8px;border:none;border-radius:8px;background:{{ r.bg }};text-align:left;cursor:pointer;width:calc(100% + 16px)" style-hover="background:#232321">
-            <span style="flex:none;width:64px;height:36px;border-radius:4px;background:#2a2a28;overflow:hidden;position:relative"><sc-if value="{{ r.hasThumb }}" hint-placeholder-val="{{ false }}"><img src="{{ r.thumb }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></span>
+          <button onClick="{{ r.go }}" style="width:100%;height:56px;display:flex;align-items:center;gap:16px;padding:0 8px;margin:0 -8px;border:none;border-radius:8px;background:{{ r.bg }};text-align:left;cursor:pointer;width:calc(100% + 16px)" style-hover="background:var(--g232321)">
+            <span style="flex:none;width:64px;height:36px;border-radius:4px;background:var(--g2a2a28);overflow:hidden;position:relative"><sc-if value="{{ r.hasThumb }}" hint-placeholder-val="{{ false }}"><img src="{{ r.thumb }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></span>
             <span style="display:flex;flex-direction:column;min-width:0">
-              <span class="ellip" style="font-size:13px;line-height:18px;font-weight:700;color:#eceae6">{{ r.title }}</span>
-              <span class="ellip num" style="font-size:12px;line-height:17px;color:#8b8984">{{ r.meta }}</span>
+              <span class="ellip" style="font-size:13px;line-height:18px;font-weight:700;color:var(--geceae6)">{{ r.title }}</span>
+              <span class="ellip num" style="font-size:12px;line-height:17px;color:var(--g8b8984)">{{ r.meta }}</span>
             </span>
           </button>
           </sc-for>
@@ -219,27 +222,27 @@ input::placeholder{color:#8b8984}
     </sc-if>
 
     <sc-if value="{{ isCommentPanel }}" hint-placeholder-val="{{ false }}">
-      <div style="flex:none;display:flex;align-items:center;gap:16px;padding:0 16px 16px;border-bottom:1px solid #2a2a28">
-        <span style="flex:none;width:64px;height:36px;border-radius:4px;background:#2a2a28;overflow:hidden"><sc-if value="{{ cmt.hasThumb }}" hint-placeholder-val="{{ false }}"><img src="{{ cmt.thumb }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></span>
+      <div style="flex:none;display:flex;align-items:center;gap:16px;padding:0 16px 16px;border-bottom:1px solid var(--g2a2a28)">
+        <span style="flex:none;width:64px;height:36px;border-radius:4px;background:var(--g2a2a28);overflow:hidden"><sc-if value="{{ cmt.hasThumb }}" hint-placeholder-val="{{ false }}"><img src="{{ cmt.thumb }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if></span>
         <span style="display:flex;flex-direction:column;min-width:0">
           <span class="ellip" style="font-size:15px;line-height:21px;font-weight:700">{{ cmt.title }}</span>
-          <span class="ellip num" style="font-size:13px;line-height:18px;color:#8b8984">{{ cmt.meta }}</span>
+          <span class="ellip num" style="font-size:13px;line-height:18px;color:var(--g8b8984)">{{ cmt.meta }}</span>
         </span>
       </div>
       <div style="flex:1 1 0;min-height:0;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:16px">
-        <sc-if value="{{ cmt.none }}" hint-placeholder-val="{{ true }}"><span style="font-size:13px;line-height:18px;color:#8b8984">No comments on this play yet.</span></sc-if>
+        <sc-if value="{{ cmt.none }}" hint-placeholder-val="{{ true }}"><span style="font-size:13px;line-height:18px;color:var(--g8b8984)">No comments on this play yet.</span></sc-if>
         <sc-for list="{{ cmt.list }}" as="m" hint-placeholder-count="3">
         <div style="display:flex;gap:16px">
-          <span style="flex:none;width:32px;height:32px;border-radius:50%;background:#3a3a37"></span>
+          <span style="flex:none;width:32px;height:32px;border-radius:50%;background:var(--g3a3a37)"></span>
           <span style="display:flex;flex-direction:column;gap:4px;min-width:0">
-            <span style="display:flex;gap:8px;font-size:13px;line-height:18px"><span style="font-weight:700;color:#a3a19c">{{ m.who }}</span><span style="color:#8b8984">{{ m.ago }}</span></span>
-            <span style="font-size:15px;line-height:21px;color:#eceae6;overflow-wrap:anywhere">{{ m.text }}</span>
+            <span style="display:flex;gap:8px;font-size:13px;line-height:18px"><span style="font-weight:700;color:var(--ga3a19c)">{{ m.who }}</span><span style="color:var(--g8b8984)">{{ m.ago }}</span></span>
+            <span style="font-size:15px;line-height:21px;color:var(--geceae6);overflow-wrap:anywhere">{{ m.text }}</span>
           </span>
         </div>
         </sc-for>
       </div>
-      <div style="flex:none;padding:16px;border-top:1px solid #2a2a28">
-        <input value="{{ draft }}" onChange="{{ onDraft }}" onKeyDown="{{ onDraftKey }}" placeholder="Add a comment" style="width:100%;height:48px;padding:0 16px;border-radius:8px;background:#121211;border:1px solid #2a2a28;outline:none;font-size:15px;color:#eceae6">
+      <div style="flex:none;padding:16px;border-top:1px solid var(--g2a2a28)">
+        <input value="{{ draft }}" onChange="{{ onDraft }}" onKeyDown="{{ onDraftKey }}" placeholder="Add a comment" style="width:100%;height:48px;padding:0 16px;border-radius:8px;background:var(--g121211);border:1px solid var(--g2a2a28);outline:none;font-size:15px;color:var(--geceae6)">
       </div>
     </sc-if>
   </div>
@@ -248,22 +251,22 @@ input::placeholder{color:#8b8984}
 
 <!-- ============ TABS + TIMELINE ============ -->
 <div style="flex:none;display:flex;gap:4px;padding:16px 24px 8px">
-  <sc-for list="{{ unitTabs2 }}" as="u" hint-placeholder-count="3"><button onClick="{{ u.pick }}" style="height:32px;padding:0 16px;border:none;border-radius:6px;background:{{ u.bg }};color:{{ u.fg }};font-size:13px;line-height:18px;font-weight:{{ u.fw }};cursor:pointer" style-hover="color:#eceae6">{{ u.label }}</button></sc-for>
+  <sc-for list="{{ unitTabs2 }}" as="u" hint-placeholder-count="3"><button onClick="{{ u.pick }}" style="height:32px;padding:0 16px;border:none;border-radius:6px;background:{{ u.bg }};color:{{ u.fg }};font-size:13px;line-height:18px;font-weight:{{ u.fw }};cursor:pointer" style-hover="color:var(--geceae6)">{{ u.label }}</button></sc-for>
 </div>
-<div style="flex:none;margin:0 24px;border:1px solid #2f2f2c;border-radius:12px;overflow:hidden;background:#191917"><div ref="{{ tlRef }}" style="flex:none;overflow-x:auto;overflow-y:hidden;padding:12px 16px 8px;scrollbar-width:none;overscroll-behavior-x:contain">
+<div style="flex:none;margin:0 24px;border:1px solid var(--g2f2f2c);border-radius:12px;overflow:hidden;background:var(--g191917)"><div ref="{{ tlRef }}" style="flex:none;overflow-x:auto;overflow-y:hidden;padding:12px 16px 8px;scrollbar-width:none;overscroll-behavior-x:contain">
   <div style="display:flex;gap:16px;width:max-content;height:152px;user-select:none">
     <sc-for list="{{ drives }}" as="d" hint-placeholder-count="6">
-      <sc-if value="{{ d.qDiv }}" hint-placeholder-val="{{ false }}"><div style="flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;height:152px"><span class="caps" style="height:24px;display:flex;align-items:center;color:#8b8984;white-space:nowrap">{{ d.qLab }}</span><sc-if value="{{ d.qLine }}" hint-placeholder-val="{{ true }}"><span style="flex:1;width:1px;background:#3a3a37"></span></sc-if></div></sc-if>
+      <sc-if value="{{ d.qDiv }}" hint-placeholder-val="{{ false }}"><div style="flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;height:152px"><span class="caps" style="height:24px;display:flex;align-items:center;color:var(--g8b8984);white-space:nowrap">{{ d.qLab }}</span><sc-if value="{{ d.qLine }}" hint-placeholder-val="{{ true }}"><span style="flex:1;width:1px;background:var(--g3a3a37)"></span></sc-if></div></sc-if>
       <div style="flex:none;display:flex;flex-direction:column;gap:4px;min-width:72px">
         <div style="height:24px;display:flex;align-items:center;gap:8px;white-space:nowrap">
           <span class="num" style="font-size:20px;line-height:24px;font-weight:700;color:{{ d.numColor }}">{{ d.num }}</span>
           <sc-if value="{{ d.hasChip }}" hint-placeholder-val="{{ true }}"><span class="caps" style="padding:2px 4px;border-radius:4px;background:{{ d.chipBg }};color:{{ d.chipFg }}">{{ d.chip }}</span></sc-if>
         </div>
-        <span class="num" style="font-size:12px;line-height:17px;color:#8b8984;white-space:nowrap"><sc-if value="{{ d.hasTeam }}" hint-placeholder-val="{{ false }}"><span style="font-weight:700;color:#a3a19c">{{ d.team }} </span></sc-if><span style="color:{{ d.spotColor }}">{{ d.spot }}</span>{{ d.time }}</span>
+        <span class="num" style="font-size:12px;line-height:17px;color:var(--g8b8984);white-space:nowrap"><sc-if value="{{ d.hasTeam }}" hint-placeholder-val="{{ false }}"><span style="font-weight:700;color:var(--ga3a19c)">{{ d.team }} </span></sc-if><span style="color:{{ d.spotColor }}">{{ d.spot }}</span>{{ d.time }}</span>
         <div style="display:flex">
           <sc-for list="{{ d.plays }}" as="t" hint-placeholder-count="6">
-          <button data-i="{{ t.i }}" onPointerDown="{{ t.down }}" onPointerEnter="{{ t.enter }}" title="{{ t.tip }}" style="width:20px;height:103px;flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 0;border:none;border-radius:4px;background:{{ t.bg }};box-shadow:{{ t.ring }};opacity:{{ t.op }};cursor:pointer;font:inherit;position:relative;z-index:{{ t.z }}" style-hover="background:#2a2a28">
-            <sc-if value="{{ t.flag }}" hint-placeholder-val="{{ false }}"><span title="{{ t.flagWhy }}" style="position:absolute;top:-2px;right:-2px;width:8px;height:8px;border-radius:50%;background:#e8503a;border:2px solid #161615"></span></sc-if>
+          <button data-i="{{ t.i }}" onPointerDown="{{ t.down }}" onPointerEnter="{{ t.enter }}" title="{{ t.tip }}" style="width:20px;height:103px;flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 0;border:none;border-radius:4px;background:{{ t.bg }};box-shadow:{{ t.ring }};opacity:{{ t.op }};cursor:pointer;font:inherit;position:relative;z-index:{{ t.z }}" style-hover="background:var(--g2a2a28)">
+            <sc-if value="{{ t.flag }}" hint-placeholder-val="{{ false }}"><span title="{{ t.flagWhy }}" style="position:absolute;top:-2px;right:-2px;width:8px;height:8px;border-radius:50%;background:#e8503a;border:2px solid var(--g161615)"></span></sc-if>
             <span class="num" style="font-size:10px;line-height:14px;color:{{ t.fg }};font-weight:{{ t.fw }}">{{ t.inDrive }}</span>
             <span style="width:10px;height:10px;display:flex;align-items:center;justify-content:center">
               <sc-if value="{{ t.isFd }}" hint-placeholder-val="{{ false }}"><svg width="8" height="7" viewBox="0 0 8 7"><path d="M4 0l4 7H0z" fill="{{ t.mk }}"></path></svg></sc-if>
@@ -272,7 +275,7 @@ input::placeholder{color:#8b8984}
             <span style="position:relative;width:10px;height:45px;flex:none">
               <span style="position:absolute;left:0;top:0;width:10px;height:32px;border-radius:2px;background:{{ t.track }}"></span>
               <span style="position:absolute;left:{{ t.fL }};top:{{ t.fTop }};width:{{ t.fW }};height:{{ t.fH }};border-radius:{{ t.fRad }};background:{{ t.fBg }};box-shadow:{{ t.fEdge }}"></span>
-              <span style="position:absolute;left:-5px;top:32px;width:20px;height:1px;background:#3a3a37"></span>
+              <span style="position:absolute;left:-5px;top:32px;width:20px;height:1px;background:var(--g3a3a37)"></span>
             </span>
             <span class="num" style="font-size:10px;line-height:14px;color:{{ t.fg }};font-weight:{{ t.fw }}">{{ t.num }}</span>
           </button>
@@ -286,7 +289,7 @@ input::placeholder{color:#8b8984}
 <sc-if value="{{ hasOpen }}" hint-placeholder-val="{{ false }}">
 <div onClick="{{ closeOpen }}" style="position:fixed;inset:0;background:rgba(12,12,11,.92);display:flex;align-items:center;justify-content:center;z-index:50;padding:32px">
 <div onClick="{{ stopProp }}" style="width:100%;max-width:1100px;display:flex;flex-direction:column;gap:16px">
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px"><span style="font-size:20px;font-weight:700">{{ openTitle }}</span><button onClick="{{ closeOpen }}" style="background:transparent;color:#a3a19c;border:none;font-size:13px;cursor:pointer">Close · Esc</button></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px"><span style="font-size:20px;font-weight:700">{{ openTitle }}</span><button onClick="{{ closeOpen }}" style="background:transparent;color:var(--ga3a19c);border:none;font-size:13px;cursor:pointer">Close · Esc</button></div>
 <video ref="{{ modalRef }}" src="{{ src }}" controls="{{ true }}" onTimeUpdate="{{ modalTime }}" style="width:100%;aspect-ratio:16/9;background:#000;border-radius:8px"></video>
 </div>
 </div>
@@ -302,6 +305,7 @@ class Component extends DCLogic {
   samples = []; thumbs = {}; edits = {}; vrefs = {}; refs = {};
 
   componentDidMount() {
+    { let t = 'dark'; try { t = localStorage.getItem('pc-theme') || 'dark'; } catch (e) {} document.documentElement.dataset.theme = t; if (this.state.theme !== t) this.setState({ theme: t }); }
     this.cacheGet('library').then(lib => { lib = lib || []; const cx = lib.find(x => /^v2\|videoplayback\.mp4\|7102906876\|/.test(x.key)); if (cx && !/CLEM/.test(cx.title || '')) { cx.title = 'MIA @ CLEM · Oct 3, 2026'; cx.gameUrl = 'https://www.espn.com/college-football/game/_/gameId/401858249/miami-clemson'; this.cachePut('library', lib); } this.setState({ library: lib.map(x => ({ key: x.key, title: x.title, gid: this.gidOf(x.gameUrl) })) }); });
     window.__clipper = this;
     const wake = async () => { const busy = this.state.phase === 'analyzing' || this.bugBusy; try { if (busy && !this._wake && navigator.wakeLock) { this._wake = await navigator.wakeLock.request('screen'); this._wake.addEventListener('release', () => { this._wake = null; }); } else if (!busy && this._wake) { this._wake.release(); this._wake = null; } } catch (e) {} };
@@ -2707,12 +2711,12 @@ class Component extends DCLogic {
         noThumb: !!c.hasClip && !c.hasThumb, noThumbTxt: isCur ? 'Hover to play · preview loading' : 'Preview loading', op: isCur ? '1' : '0.5', belowVis: isCur ? 'visible' : 'hidden', padR: isCur ? (hasNav ? '336px' : '152px') : '0px' };
     });
     // ---- timeline ----
-    const RUN = '#4fc27a', PASS = '#4f9fe8', TO = '#e8503a', FLAG = '#f2d24b', TRACK = '#3a3936';
-    const chipOf = (l) => { const L = String(l || ''); const map = { TD: ['TD', 'light'], FG: ['FG', 'light'], Punt: ['PUNT', 'grey'], INT: ['INT', 'red'], Fumble: ['FUM', 'red'], Downs: ['DOWNS', 'red'], Safety: ['SAFETY', 'red'], 'Missed FG': ['MISSED FG', 'grey'], Half: ['HALF', 'grey'], End: ['END', 'grey'] }; const m = map[L] || [L.toUpperCase().slice(0, 10), 'grey']; const tone = { light: ['#eceae6', '#161615'], red: ['#e8503a', '#eceae6'], grey: ['#5a5955', '#eceae6'] }[m[1]]; return { chip: m[0], chipBg: tone[0], chipFg: tone[1], hasChip: !!m[0] }; };
+    const RUN = '#4fc27a', PASS = '#4f9fe8', TO = '#e8503a', FLAG = '#f2d24b', TRACK = 'var(--g3a3936)';
+    const chipOf = (l) => { const L = String(l || ''); const map = { TD: ['TD', 'light'], FG: ['FG', 'light'], Punt: ['PUNT', 'grey'], INT: ['INT', 'red'], Fumble: ['FUM', 'red'], Downs: ['DOWNS', 'red'], Safety: ['SAFETY', 'red'], 'Missed FG': ['MISSED FG', 'grey'], Half: ['HALF', 'grey'], End: ['END', 'grey'] }; const m = map[L] || [L.toUpperCase().slice(0, 10), 'grey']; const tone = { light: ['var(--geceae6)', 'var(--g161615)'], red: ['#e8503a', 'var(--geceae6)'], grey: ['var(--g5a5955)', 'var(--geceae6)'] }[m[1]]; return { chip: m[0], chipBg: tone[0], chipFg: tone[1], hasChip: !!m[0] }; };
     let lastQ = 0;
     const drives = (b.tl || []).map((d, di) => {
       const q0 = (d.ticks[0] && d.ticks[0].qn) || 0, qDiv = !!q0 && (di === 0 || q0 > lastQ), qLine = di > 0; const qLab = q0 > 4 ? 'OT' : 'Q' + q0; lastQ = Math.max(lastQ, q0);
-      return { qDiv, qLine, qLab, num: d.num2, numColor: d.here ? '#eceae6' : '#a3a19c', ...chipOf(d.long), hasTeam: (st.unit || 'off') === 'all' && !!d.teamAb, team: d.teamAb, spot: d.spot || '', spotColor: d.plus ? '#eceae6' : '#8b8984', time: d.time && d.time !== '–' ? (d.spot ? ' · ' : '') + d.time : '',
+      return { qDiv, qLine, qLab, num: d.num2, numColor: d.here ? 'var(--geceae6)' : 'var(--ga3a19c)', ...chipOf(d.long), hasTeam: (st.unit || 'off') === 'all' && !!d.teamAb, team: d.teamAb, spot: d.spot || '', spotColor: d.plus ? 'var(--geceae6)' : 'var(--g8b8984)', time: d.time && d.time !== '–' ? (d.spot ? ' · ' : '') + d.time : '',
         plays: d.ticks.map(t => {
           const on = t.i === ci, y = t._y || 0, col = t._type === 'pass' ? PASS : RUN;
           let track = TRACK, f = { fL: '0px', fW: '10px', fTop: '32px', fH: '0px', fRad: '1px', fBg: 'transparent', fEdge: 'none' };
@@ -2720,27 +2724,27 @@ class Component extends DCLogic {
           const dn = (h, color) => { h = Math.max(3, Math.min(12, Math.round(h))); f = { ...f, fTop: '33px', fH: h + 'px', fRad: '0 0 2px 2px', fBg: color }; };
           if (t._to) { track = 'transparent'; f = { ...f, fTop: '0px', fH: '32px', fRad: '2px', fBg: TO }; }
           else if (t._pen) { if (y > 0) up(Math.min(y, 10) / 10 * 32, FLAG); else if (y < 0) dn(Math.min(-y, 10) / 10 * 12, FLAG); else up(3, FLAG); }
-          else if (t._c && t._c.sum && /^(Kickoff|Punt|Field goal|Extra point|Two-point)/i.test(t._c.sum.result || '')) f = { ...f, fL: '4px', fW: '2px', fTop: '24px', fH: '8px', fRad: '0', fBg: '#5a5955' };
+          else if (t._c && t._c.sum && /^(Kickoff|Punt|Field goal|Extra point|Two-point)/i.test(t._c.sum.result || '')) f = { ...f, fL: '4px', fW: '2px', fTop: '24px', fH: '8px', fRad: '0', fBg: 'var(--g5a5955)' };
           else if (y > 0) up(Math.min(y, 10) / 10 * 32, col, t._type === 'pass' ? y >= 16 : y >= 12);
           else if (y < 0) dn(Math.min(-y, 10) / 10 * 12, col);
           else f = { ...f, fTop: '26px', fH: '6px', fRad: '2px', fBg: TRACK, fEdge: 'inset 0 0 0 1.5px ' + col };
           return { i: t.i, down: t.down, enter: t.enter, tip: t.tip, flag: false, flagWhy: t.flagWhy || '', inDrive: String(t.inDrive).padStart(2, '0'), num: String((t._c && t._c.num) || '').padStart(2, '0'),
-            bg: on ? '#eceae6' : 'transparent', ring: 'none', z: on ? '1' : '0', fw: on ? '700' : '400', fg: on ? '#161615' : '#8b8984', op: searching && !matchSet.has(t.i) ? '0.25' : '1', isTd: !!t._td, isFd: !t._td && !!t._fd, mk: on ? '#161615' : d.here ? '#eceae6' : '#a3a19c', track: on && track === TRACK ? '#c9c7c2' : track, ...f };
+            bg: on ? 'var(--geceae6)' : 'transparent', ring: 'none', z: on ? '1' : '0', fw: on ? '700' : '400', fg: on ? 'var(--g161615)' : 'var(--g8b8984)', op: searching && !matchSet.has(t.i) ? '0.25' : '1', isTd: !!t._td, isFd: !t._td && !!t._fd, mk: on ? 'var(--g161615)' : d.here ? 'var(--geceae6)' : 'var(--ga3a19c)', track: on && track === TRACK ? 'var(--gc9c7c2)' : track, ...f };
         }) };
     });
     // ---- header ----
     const T = (G && G.teams) || [], post = G && G.state === 'post';
-    const side = (t, o) => { if (!t) return {}; const R = t.recs || [], tot = (R.find(r => r.type === 'total') || R[0] || {}).s || t.record || '', cf = (R.find(r => r.type === 'vsconf') || {}).s; const lose = post && o && +t.score < +o.score; return { abbr: t.abbr, logo: t.logo, rank: t.rank && +t.rank <= 25 ? String(t.rank) : '', hasRank: !!(t.rank && +t.rank <= 25), rec: tot + (cf ? ` (${cf})` : ''), score: t.score, scoreColor: lose ? '#8b8984' : '#eceae6', nameColor: lose ? '#a3a19c' : '#eceae6' }; };
+    const side = (t, o) => { if (!t) return {}; const R = t.recs || [], tot = (R.find(r => r.type === 'total') || R[0] || {}).s || t.record || '', cf = (R.find(r => r.type === 'vsconf') || {}).s; const lose = post && o && +t.score < +o.score; return { abbr: t.abbr, logo: t.logo, rank: t.rank && +t.rank <= 25 ? String(t.rank) : '', hasRank: !!(t.rank && +t.rank <= 25), rec: tot + (cf ? ` (${cf})` : ''), score: t.score, scoreColor: lose ? 'var(--g8b8984)' : 'var(--geceae6)', nameColor: lose ? 'var(--ga3a19c)' : 'var(--geceae6)' }; };
     const gStatus = !G ? '' : G.state === 'post' ? 'Final' : G.state === 'in' ? (G.status || 'Live') : (G.status || '').replace(/^.* - /, '');
     // ---- schedule ----
     const curGid = this.gidOf(st.gameUrl), lib = st.library || [], pctTxt = (b.progressW || '0%');
     const schedRows = ((st.sched && st.sched.rows) || []).map(r => { const L = lib.find(g => g.gid === r.id), isCur = r.id === curGid, scanning = isCur && analyzing, playable = r.done || r.live;
-      return { ...r, hasRank: !!r.rank, hasWL: r.done, wl: r.win ? 'W' : 'L', wlColor: r.win ? '#eceae6' : '#a3a19c', score: r.done || r.live ? r.score : r.time, scoreColor: r.done ? '#eceae6' : '#8b8984', rec: r.wlRec,
-        bg: isCur ? '#232321' : 'transparent', op: playable ? '1' : '0.5', cursor: playable ? 'pointer' : 'default', canUpload: playable && !L && !(isCur && this.file) && !scanning, hasVideo: playable && !scanning && (!!L || (isCur && !!this.file)), scanning, pct: pctTxt,
+      return { ...r, hasRank: !!r.rank, hasWL: r.done, wl: r.win ? 'W' : 'L', wlColor: r.win ? 'var(--geceae6)' : 'var(--ga3a19c)', score: r.done || r.live ? r.score : r.time, scoreColor: r.done ? 'var(--geceae6)' : 'var(--g8b8984)', rec: r.wlRec,
+        bg: isCur ? 'var(--g232321)' : 'transparent', op: playable ? '1' : '0.5', cursor: playable ? 'pointer' : 'default', canUpload: playable && !L && !(isCur && this.file) && !scanning, hasVideo: playable && !scanning && (!!L || (isCur && !!this.file)), scanning, pct: pctTxt,
         open: () => { if (playable) this.openGame(r.id); }, upload: (e) => { const f = e.target.files && e.target.files[0]; e.target.value = ''; this.uploadFor(r.id, f); } }; });
     // ---- results ----
     const list = scope === 'all' ? ((st.allRes && st.allRes.list) || []).map(x => ({ title: x.title, meta: x.meta, hasThumb: false, thumb: '', bg: 'transparent', go: () => this.openGame(x.gid, x.key) }))
-      : matchIdx.map(i => { const c = chain[i], th = thumbOf(c); return { title: this.playTitle(c.sum), meta: metaOf(c) + (c.down ? ` · ${c.down}${c.spot ? ' at ' + c.spot : ''}` : ''), hasThumb: !!th, thumb: th, bg: i === ci ? '#232321' : 'transparent', go: () => this.setCur(i, true, true) }; });
+      : matchIdx.map(i => { const c = chain[i], th = thumbOf(c); return { title: this.playTitle(c.sum), meta: metaOf(c) + (c.down ? ` · ${c.down}${c.spot ? ' at ' + c.spot : ''}` : ''), hasThumb: !!th, thumb: th, bg: i === ci ? 'var(--g232321)' : 'transparent', go: () => this.setCur(i, true, true) }; });
     const yList = scope === 'all' ? ((st.allRes && st.allRes.list) || []).map(x => ({ y: x.y, kind: x.kind })) : matchIdx.map(i => ({ y: facts[i].y, kind: facts[i].kind }));
     const totY = yList.reduce((a, x) => a + (x.y || 0), 0), allRush = yList.length && yList.every(x => x.kind === 'rush');
     const loadingAll = scope === 'all' && st.allRes && st.allRes.loading;
@@ -2761,20 +2765,20 @@ class Component extends DCLogic {
       ...b,
       // header
       hasScore: T.length === 2, noScore: T.length !== 2, away: side(T[0], T[1]), home: side(T[1], T[0]), gStatus, gDate: (G && G.dateShort) || '',
-      gameMsg: st.gameLoading ? 'Loading game…' : st.gameError || 'Pick a game from the schedule', gameMsgColor: st.gameError ? '#f08a6a' : '#8b8984',
+      gameMsg: st.gameLoading ? 'Loading game…' : st.gameError || 'Pick a game from the schedule', gameMsgColor: st.gameError ? '#f08a6a' : 'var(--g8b8984)',
       ...(() => { const bm = '', fr = /(\d+)\s*\/\s*(\d+)/.exec(bm), bp = fr ? Math.round(+fr[1] / +fr[2] * 100) + '%' : /(\d+)%/.test(bm) ? /(\d+)%/.exec(bm)[1] + '%' : '';
-        return { copiedMsg: !!st.copiedMsg, copyReport: () => this.copyReport(), readyMsg: !!st.readyMsg && !analyzing, showProg: analyzing || !!st.importing || !!bm, progLabel: st.importing ? 'Opening video…' : bm ? bm.replace(/\s*·\s*\d+\s*\/\s*\d+\s*$/, '').replace(/\s*·\s*\d+%.*$/, '') : 'Finding plays' + (this.etaMin && this.rateS ? ` · ~${this.etaMin} min left` : ''), progPct: st.importing ? '' : bm ? bp : pctTxt, progW: st.importing ? '4%' : bm ? (bp || '50%') : pctTxt,
+        return { isLight: st.theme === 'light', isDark: st.theme !== 'light', themeTitle: st.theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode', toggleTheme: () => { const t = st.theme === 'light' ? 'dark' : 'light'; document.documentElement.dataset.theme = t; try { localStorage.setItem('pc-theme', t); } catch (e) {} this.setState({ theme: t }); }, copiedMsg: !!st.copiedMsg, copyReport: () => this.copyReport(), readyMsg: !!st.readyMsg && !analyzing, showProg: analyzing || !!st.importing || !!bm, progLabel: st.importing ? 'Opening video…' : bm ? bm.replace(/\s*·\s*\d+\s*\/\s*\d+\s*$/, '').replace(/\s*·\s*\d+%.*$/, '') : 'Finding plays' + (this.etaMin && this.rateS ? ` · ~${this.etaMin} min left` : ''), progPct: st.importing ? '' : bm ? bp : pctTxt, progW: st.importing ? '4%' : bm ? (bp || '50%') : pctTxt,
           showReview: false, reviewTxt: `${st.auditN} to review`, nextFlag: b.nextFlag }; })(),
       scanTip: (b.statusSub || 'Reading the video') + '. Keep this tab open.',
       toggleSched: () => { const o = !st.schedOpen; this.setState({ schedOpen: o }); if (o && !st.sched) this.loadSchedule(); },
-      schedOpen: !!st.schedOpen, schedBtnBg: st.schedOpen ? '#232321' : 'transparent', schedBtnBorder: st.schedOpen ? '#77756f' : '#3a3a37',
+      schedOpen: !!st.schedOpen, schedBtnBg: st.schedOpen ? 'var(--g232321)' : 'transparent', schedBtnBorder: st.schedOpen ? 'var(--g77756f)' : 'var(--g3a3a37)',
       sched: st.sched || { name: 'Miami Hurricanes', sub: '', logo: 'https://a.espncdn.com/i/teamlogos/ncaa/500/' + this.TEAM + '.png' }, season: String(st.season || 2026), seasons: ['2026', '2025', '2024'], onSeason: (e) => this.loadSchedule(+e.target.value),
       schedRows, schedEmpty: !schedRows.length, schedMsg: st.schedLoading ? 'Loading schedule…' : st.schedError || 'No games.',
       stopProp: (e) => e.stopPropagation(),
       // search box
       q: qText, hasQText: !!qText, noQText: !qText, showChip: !!qText && !st.qFocus, showInput: !qText || !!st.qFocus,
       chipCount: S && S.question ? 'question' : scope === 'all' ? (loadingAll ? '…' : `${list.length} play${list.length === 1 ? '' : 's'}`) : `${N} play${N === 1 ? '' : 's'}`,
-      searchBorder: st.qFocus ? '#77756f' : '#3a3a37',
+      searchBorder: st.qFocus ? 'var(--g77756f)' : 'var(--g3a3a37)',
       searchRef: this.ref('search', el => { this.searchEl = el; if (el && this._focusSearch) { this._focusSearch = false; setTimeout(() => { el.focus(); el.select(); }, 0); } }),
       focusSearch: () => { if (this.searchEl) this.searchEl.focus(); else { this._focusSearch = true; this.setState({ qFocus: true }); } if (st.panel !== 'search') this.setState({ panel: 'search' }, () => this.recenter()); },
       editChip: (e) => { e.stopPropagation(); this._focusSearch = true; this.setState({ qFocus: true, panel: 'search' }); },
@@ -2787,19 +2791,19 @@ class Component extends DCLogic {
       cards, cardW, cardHalf: `${cardW} / 2`, rowH: `calc(${cardW} * 9 / 16 + 101px)`, noPlays: !n,
       emptyMsg: st.gameLoading ? 'Loading plays…' : st.gameError ? st.gameError : G ? 'No plays here yet.' : 'Pick a game from the schedule.',
       hasNav, navTxt: k >= 0 ? `Match ${k + 1} of ${N}` : `${N} match${N === 1 ? '' : 'es'}`, navPrev: (e) => { e.stopPropagation(); step(-1); }, navNext: (e) => { e.stopPropagation(); step(1); },
-      cPillTxt: curCm.length ? `${curCm.length} comment${curCm.length === 1 ? '' : 's'}` : 'Comment', cPillBg: panel === 'comments' ? '#2a2a28' : '#1c1c1a',
+      cPillTxt: curCm.length ? `${curCm.length} comment${curCm.length === 1 ? '' : 's'}` : 'Comment', cPillBg: panel === 'comments' ? 'var(--g2a2a28)' : 'var(--g1c1c1a)',
       openComments: (e) => { e.stopPropagation(); this.setState({ panel: panel === 'comments' ? null : 'comments' }, () => this.recenter()); },
       // panel
       panelOpen: !!panel, isSearchPanel: panel === 'search', isCommentPanel: panel === 'comments', panelTitle: panel === 'comments' ? 'Comments' : 'Search',
       closePanel: () => this.setState({ panel: null }, () => this.recenter()),
-      scopeTabs: [['game', 'This game'], ['all', 'All games']].map(([key, label]) => ({ label, bg: scope === key ? '#3a3a37' : 'transparent', fg: scope === key ? '#eceae6' : '#a3a19c', fw: scope === key ? '700' : '400', pick: () => this.setState({ scope: key }) })),
+      scopeTabs: [['game', 'This game'], ['all', 'All games']].map(([key, label]) => ({ label, bg: scope === key ? 'var(--g3a3a37)' : 'transparent', fg: scope === key ? 'var(--geceae6)' : 'var(--ga3a19c)', fw: scope === key ? '700' : '400', pick: () => this.setState({ scope: key }) })),
       showSuggest: !qText, showResults: !!qText, popular, tries,
       resTitle: S && S.question ? 'Question' : `${list.length} play${list.length === 1 ? '' : 's'}` + (scope === 'all' && st.allRes && st.allRes.games ? ` in ${st.allRes.games} game${st.allRes.games === 1 ? '' : 's'}` : ''),
       resSub: S && !S.question && list.length ? `${totY} yds · ${(totY / list.length).toFixed(1)} per ${allRush ? 'carry' : 'play'}` : '',
       results: list, hasResMsg: !!resMsg, resMsg,
       cmt, draft: st.draft || '', onDraft: (e) => this.setState({ draft: e.target.value }), onDraftKey: (e) => { if (e.key === 'Enter' && cc) { e.preventDefault(); this.addComment(cc.key, st.draft); } },
       // tabs + timeline
-      unitTabs2: [['all', 'All'], ['off', 'Offense'], ['def', 'Defense']].map(([key, label]) => { const on = (st.unit || 'off') === key; return { label, bg: on ? '#1c1c1a' : 'transparent', fg: on ? '#eceae6' : '#8b8984', fw: on ? '700' : '400', pick: () => { if (on) return; this._wantKey = this._ccKey; this.setState({ unit: key, cur: 0 }); } }; }),
+      unitTabs2: [['all', 'All'], ['off', 'Offense'], ['def', 'Defense']].map(([key, label]) => { const on = (st.unit || 'off') === key; return { label, bg: on ? 'var(--g1c1c1a)' : 'transparent', fg: on ? 'var(--geceae6)' : 'var(--g8b8984)', fw: on ? '700' : '400', pick: () => { if (on) return; this._wantKey = this._ccKey; this.setState({ unit: key, cur: 0 }); } }; }),
       drives,
       openTitle: b.openTitle
     };
@@ -2823,9 +2827,9 @@ class Component extends DCLogic {
           hasTeam: !!t, team: t ? t.abbr : '', teamColor: t ? t.color : 'transparent',
           num: String(it.n).padStart(2, '0'), showPlayRow: !(p && p.sum && p.sum.result === 'Penalty' && p.sum.penF), pen: p && p.sum ? p.sum.pen || '' : '', penF: p && p.sum ? p.sum.penF || '' : '', penW: p && p.sum ? p.sum.penW || '' : '', penY: p && p.sum && p.sum.penY ? (this.penOnOffense(p, t) ? '−' : '+') + p.sum.penY : '', hasPenY: !!(p && p.sum && p.sum.penY), hasPen: !!(p && p.sum && p.sum.pen), meta: p ? p.dd : '', down: p ? p.down || '' : '', spot: p ? p.spot || '' : '', hasSpot: !!(p && p.spot), segs: p && p.sum ? this.playLine(p.sum, p.sum.result === 'Rush' && !p.st ? this.qbOf(p) : '') : [{ label: 'Play', pre: '', hasPre: false }], defSegs: p && p.sum && p.sum.def ? p.sum.def : [], hasDef: !!(p && p.sum && p.sum.def && p.sum.def.length),
           result: p && p.sum ? p.sum.result : 'Play', yds: p && p.sum ? p.sum.yds : '',
-          ydsColor: p && p.sum ? (p.sum.tone > 0 ? '#a9d18e' : p.sum.tone < 0 ? '#f08a6a' : '#cfcdc8') : '#cfcdc8',
+          ydsColor: p && p.sum ? (p.sum.tone > 0 ? '#a9d18e' : p.sum.tone < 0 ? '#f08a6a' : 'var(--gcfcdc8)') : 'var(--gcfcdc8)',
           actors: p && p.sum ? p.sum.actors : '', detail: p && p.sum ? p.sum.detail : '',
-          flags: p && p.sum ? p.sum.flags.map(l => ({ label: l, bg: l === 'Touchdown' ? '#e8a35a' : 'transparent', fg: l === 'Touchdown' ? '#1a1a19' : l === '1st down' ? '#cfcdc8' : '#e8a35a', bd: l === 'Touchdown' ? '#e8a35a' : l === '1st down' ? '#3a3a37' : '#4a3a28' })) : [], hasFlags: !!(p && p.sum && p.sum.flags.length), outTags: p && p.sum ? p.sum.flags.filter(l => l !== 'Penalty').map(l => ({ label: l, bg: l === 'Touchdown' ? '#e8a35a' : '#242422', fg: l === 'Touchdown' ? '#1a1a19' : l === '1st down' ? '#eceae6' : '#e8a35a', bd: l === 'Touchdown' ? '#e8a35a' : l === '1st down' ? '#3a3a37' : '#6b4a2a' })) : [],
+          flags: p && p.sum ? p.sum.flags.map(l => ({ label: l, bg: l === 'Touchdown' ? '#e8a35a' : 'transparent', fg: l === 'Touchdown' ? 'var(--g1a1a19)' : l === '1st down' ? 'var(--gcfcdc8)' : '#e8a35a', bd: l === 'Touchdown' ? '#e8a35a' : l === '1st down' ? 'var(--g3a3a37)' : '#4a3a28' })) : [], hasFlags: !!(p && p.sum && p.sum.flags.length), outTags: p && p.sum ? p.sum.flags.filter(l => l !== 'Penalty').map(l => ({ label: l, bg: l === 'Touchdown' ? '#e8a35a' : 'var(--g242422)', fg: l === 'Touchdown' ? 'var(--g1a1a19)' : l === '1st down' ? 'var(--geceae6)' : '#e8a35a', bd: l === 'Touchdown' ? '#e8a35a' : l === '1st down' ? 'var(--g3a3a37)' : '#6b4a2a' })) : [],
           hasClip: !!c, noClip: !c, noClipTxt, isEst: !!(c && c.est), cursor: c ? 'pointer' : 'default',
           dur: c ? (c.end - c.start).toFixed(1) + 's' : '',
           thumbBg: this.thumbUrl(c) ? `url(${this.thumbUrl(c)}) center/cover` : 'transparent', hasThumb: !!this.thumbUrl(c), thumbSrc: this.thumbUrl(c), imgRef: ((u) => (el) => { if (el && el.getAttribute('src') !== u) el.setAttribute('src', u); })(this.thumbUrl(c)), hover: !!c && st.hoverId === it.key, src: st.src,
@@ -2848,7 +2852,7 @@ class Component extends DCLogic {
             const isDef = st.unit === 'def', dt = isDef && D ? (G.teams || []).find(x => x.id !== D.team) : t;
             return { seriesLabel: isDef ? 'Defensive series' : st.unit === 'st' ? 'Series' : 'Offensive series', teamName: dt ? (dt.name || dt.abbr) : '', logoBg: dt && dt.logo ? `url(${dt.logo}) center/contain no-repeat` : 'transparent', _x: t && t.logo ? `url(${t.logo}) center/contain no-repeat` : 'transparent',
               tNum: D ? tm.findIndex(x => x.idx === D.idx) + 1 : '', tTotal: tm.length,
-              resultColor: /touchdown/i.test(r) ? '#e8a35a' : /intercept|fumble|downs|safety|missed|blocked/i.test(r) ? '#f08a6a' : '#eceae6',
+              resultColor: /touchdown/i.test(r) ? '#e8a35a' : /intercept|fumble|downs|safety|missed|blocked/i.test(r) ? '#f08a6a' : 'var(--geceae6)',
               sPlays: D && D.plays != null ? String(D.plays) : '–', sYds: D && D.yds != null ? String(D.yds) : '–', sTime: (D && D.time) || '–',
               sFrom: (D && D.from) || '–', sTo: (D && D.to) || '–' }; })(),
           hasTeam: !!t, team: t ? t.abbr : '', teamColor: t ? t.color : 'transparent',
@@ -2860,7 +2864,7 @@ class Component extends DCLogic {
       });
       return { label: g.label, pick: g.pick, driveCount: g.drives.length, playCount: n, yardCount: g.drives.reduce((a, dr) => a + ((dr.d && dr.d.yds) || 0), 0), drives };
     });
-    const seg = (active) => ({ bg: active ? '#eceae6' : 'transparent', fg: active ? '#161615' : '#cfcdc8' });
+    const seg = (active) => ({ bg: active ? 'var(--geceae6)' : 'transparent', fg: active ? 'var(--g161615)' : 'var(--gcfcdc8)' });
     const teamOpts = [{ label: 'Both', key: 'all' }].concat(((G && G.teams) || []).map(t => ({ label: t.abbr, key: t.id, logo: t.logo, hasLogo: true })))
       .map(o => ({ ...o, hasLogo: !!o.hasLogo, logoBg: o.logo ? `url(${o.logo}) center/contain no-repeat` : 'transparent', ...seg(st.team === o.key),
         pick: () => this.setState({ team: o.key }) }));
@@ -2874,8 +2878,8 @@ class Component extends DCLogic {
       fileName: st.fileName, src: st.src, error: st.error, hasError: !!st.error,
       hasVideo, noVideo: !hasVideo, isAnalyzing: analyzing,
       gameTitle: G ? G.title : '', gameStatus,
-      ...(() => { const T = (G && G.teams) || [], other = (i) => T[1 - i]; const mk = (t, i) => t ? { name: t.name || t.abbr, record: t.record || '', score: t.score || '', logoBg: t.logo ? `url(${t.logo}) center/contain no-repeat` : 'transparent', scoreColor: t.score && other(i) && Number(t.score) < Number(other(i).score) ? '#9a9893' : '#eceae6' } : { name: '', record: '', score: '', logoBg: 'transparent', scoreColor: '#eceae6' };
-        return { away: mk(T[0], 0), home: mk(T[1], 1), sbNet: '', sbStatus: ((G && G.venue) || '').replace(/\s*\(.*\)\s*$/, ''), sbSub2: (G && G.city) || '', sbSub: gameStatus || (G && G.city ? '@ ' + G.city.split(',')[0] : ''), sbDate: (G && G.date) || '', sbSubColor: st.gameError ? '#f08a6a' : '#eceae6' }; })(), gameStatusColor: st.gameError ? '#f08a6a' : '#9a9893',
+      ...(() => { const T = (G && G.teams) || [], other = (i) => T[1 - i]; const mk = (t, i) => t ? { name: t.name || t.abbr, record: t.record || '', score: t.score || '', logoBg: t.logo ? `url(${t.logo}) center/contain no-repeat` : 'transparent', scoreColor: t.score && other(i) && Number(t.score) < Number(other(i).score) ? 'var(--g9a9893)' : 'var(--geceae6)' } : { name: '', record: '', score: '', logoBg: 'transparent', scoreColor: 'var(--geceae6)' };
+        return { away: mk(T[0], 0), home: mk(T[1], 1), sbNet: '', sbStatus: ((G && G.venue) || '').replace(/\s*\(.*\)\s*$/, ''), sbSub2: (G && G.city) || '', sbSub: gameStatus || (G && G.city ? '@ ' + G.city.split(',')[0] : ''), sbDate: (G && G.date) || '', sbSubColor: st.gameError ? '#f08a6a' : 'var(--geceae6)' }; })(), gameStatusColor: st.gameError ? '#f08a6a' : 'var(--g9a9893)',
       dropOutline: st.drag ? '2px dashed #e8a35a' : 'none',
       onDragOver: (e) => { if (!Array.from(e.dataTransfer.types || []).includes('Files')) return; e.preventDefault(); clearTimeout(this.dragTO); this.dragTO = setTimeout(() => this.setState({ drag: false }), 300); if (!this.state.drag) this.setState({ drag: true }); },
       onDragLeave: (e) => { if (!e.relatedTarget || !e.currentTarget.contains(e.relatedTarget)) this.setState({ drag: false }); },
@@ -2913,19 +2917,19 @@ class Component extends DCLogic {
         const grade = (c, y) => {
           const s = [c.text, c.detail, c.result, ...(c.segs || []).map(x => x.label), ...(c.outTags || []).map(f => f.label)].filter(x => typeof x === 'string').join(' ');
           if (/intercept|fumble|turnover/i.test(s) && !/recovered by [^,]*\b(own|same)/i.test(s)) return { color: '#6b5be6', label: 'Turnover' };
-          if (/^\s*Penalty/i.test(s) || (c.hasPen && !c.showPlayRow)) return { color: '#6a6863', label: 'Penalty' };
+          if (/^\s*Penalty/i.test(s) || (c.hasPen && !c.showPlayRow)) return { color: 'var(--g6a6863)', label: 'Penalty' };
           if (/sack/i.test(s) || y < 0) return { color: '#3d8fe0', label: 'Negative' };
           if (this.hasTD(s)) return { color: '#e8503a', label: 'Touchdown' };
           const pass = /pass|scramble/i.test(s), m = /^(\d)\D+&\s*(\d+|Goal)/i.exec(c.down || '');
           if (y >= 20) return { color: '#f08a3c', label: 'Explosive' };
-          if (!m) return { color: '#6a6863', label: '' };
+          if (!m) return { color: 'var(--g6a6863)', label: '' };
           const dn = +m[1], dist = /goal/i.test(m[2]) ? (+(/(\d+)\s*$/.exec(c.spot || c.down || '') || [0, 5])[1] || 5) : +m[2], need = dn === 1 ? 0.4 : dn === 2 ? 0.6 : 1;
           return y >= dist * need ? { color: '#e3c34a', label: 'Success' } : y >= dist * need * 0.5 ? { color: '#5cc27a', label: 'Short' } : { color: '#3cb8c4', label: 'Stalled' };
         };
         const yn = (c) => { let raw = (c.hasPen && !c.showPlayRow ? c.penY : c.lYds) || ''; if (!raw) { const m = /([+−-])\s*(\d+)\s*yds?\b/.exec((c.segs || []).map(x => x.label).join(' ')); if (m) raw = (m[1] === '+' ? '' : '-') + m[2]; } const v = parseFloat(String(raw).replace('−', '-').replace(/[^\d.-]/g, '')); return isNaN(v) ? 0 : v; };
         const maxY = Math.max(10, ...flat.map(c => Math.abs(yn(c))));
         const isTod = (c, i) => /downs/i.test((c._drv && c._drv.result) || '') && (!flat[i + 1] || flat[i + 1]._dr !== c._dr) && /^4/.test(c.down || '');
-        const chainArr = flat.map((c, i) => ({ ...c, ...(isTod(c, i) ? { tod: true, outTags: (c.outTags || []).concat([{ label: 'Turnover on downs', bg: '#242422', fg: '#f08a6a', bd: '#4a3a28' }]) } : {}), ci: i, newDrive: i > 0 && flat[i - 1]._dr !== c._dr, w: ({ s: '240px', m: '400px', l: 'min(720px, calc(100vw - 96px), max(640px, calc((100dvh - ' + 640 + 'px) * 16 / 9)))' })[st.zoom || 'l'], hasPenW: !!c.penW, hasPenY: !!c.penY, frame: '#2a2a28', penTop: !!c.hasPen && !c.showPlayRow, penBottom: !!c.hasPen && !!c.showPlayRow }));
+        const chainArr = flat.map((c, i) => ({ ...c, ...(isTod(c, i) ? { tod: true, outTags: (c.outTags || []).concat([{ label: 'Turnover on downs', bg: 'var(--g242422)', fg: '#f08a6a', bd: '#4a3a28' }]) } : {}), ci: i, newDrive: i > 0 && flat[i - 1]._dr !== c._dr, w: ({ s: '240px', m: '400px', l: 'min(720px, calc(100vw - 96px), max(640px, calc((100dvh - ' + 640 + 'px) * 16 / 9)))' })[st.zoom || 'l'], hasPenW: !!c.penW, hasPenY: !!c.penY, frame: 'var(--g2a2a28)', penTop: !!c.hasPen && !c.showPlayRow, penBottom: !!c.hasPen && !!c.showPlayRow }));
         return {
           chain: chainArr,
           ...(() => {
@@ -2935,7 +2939,7 @@ class Component extends DCLogic {
             const nDr = new Set(chainArr.map(c => c._dr)).size, gapPx = n > 80 ? 4 : 8, tickW = n ? (window.innerWidth - 64 - gapPx * nDr) / n : 40, showNums = true;
             const spotCode = (() => { const tms = (G && G.teams) || [], codes = {}; ((G && G.drives) || []).forEach(x => { const m = /^([A-Z&]+)\s*\d+/.exec(x.from || ''); if (m) (codes[x.team] = codes[x.team] || {})[m[1]] = 1; }); const map = {}; tms.forEach(tm => { map[tm.abbr] = tm.id; }); const all = new Set(); ((G && G.drives) || []).forEach(x => { const m = /^([A-Z&]+)/.exec(x.from || ''); if (m) all.add(m[1]); }); const known = [...all].filter(k => map[k]); [...all].filter(k => !map[k]).forEach(k => { if (known.length === 1 && tms.length === 2) map[k] = tms.find(tm => tm.id !== map[known[0]]).id; }); return map; })();
             const spotOf = (D, C) => { const m = /^([A-Z&]+)?\s*(\d+)/.exec(D.sFrom || D.from || ''); if (!m) return { txt: '', plus: false }; const n = +m[2]; if (n === 50 || !m[1]) return { txt: String(n), plus: false }; const own = spotCode[m[1]]; const tmsL = (G && G.teams) || [], abbr = (D.team != null ? D.team : C && C.team); const dtm = tmsL.find(x => x.abbr === abbr || String(x.id) === String(abbr) || String(x.id) === String(D.teamId)); const dt = dtm ? dtm.id : null; const same = own != null && dt != null && String(own) === String(dt); const plus = own != null && dt != null && !same; const tm = ((G && G.teams) || []).find(x => x.id === own); return { txt: (tm ? tm.abbr : m[1]) + ' ' + n, plus, minus: same }; };
-            const tl = []; chainArr.forEach((c, i) => { let d = tl[tl.length - 1]; if (!d || d.key !== c._dr) { const D = c._drv; d = { key: c._dr, ...(sp => ({ spot: sp.txt, spotD: sp.txt ? 'inline' : 'none', plus: !!sp.plus, spotColor: sp.plus ? '#5cc27a' : sp.minus ? '#e0604a' : (c._dr === (cc && cc._dr) ? '#cfcdc8' : '#5a5955') }))(spotOf(D, c)), color: c.teamColor || '#3a3a37', num: String(D.tNum), short: (r => /touchdown/i.test(r) ? 'TD' : /missed|no good|blocked fg/i.test(r) ? 'Missed FG' : /field goal|^fg/i.test(r) ? 'FG' : /punt/i.test(r) ? 'Punt' : /downs/i.test(r) ? 'Downs' : /intercept/i.test(r) ? 'INT' : /fumble/i.test(r) ? 'Fumble' : /safety/i.test(r) ? 'Safety' : /half/i.test(r) ? 'Half' : /end of game|game/i.test(r) ? 'End' : r)(D.result || ''), shortColor: c._dr === (cc && cc._dr) ? D.resultColor : '#77756f', numColor: c._dr === (cc && cc._dr) ? '#eceae6' : '#5a5955', statColor: c._dr === (cc && cc._dr) ? '#cfcdc8' : '#77756f', time: D.sTime || '–', num2: String(D.tNum).padStart(2, '0'), long: (r => /touchdown/i.test(r) ? 'TD' : /missed|no good|blocked fg/i.test(r) ? 'Missed FG' : /field goal|^fg/i.test(r) ? 'FG' : /punt/i.test(r) ? 'Punt' : /downs/i.test(r) ? 'Downs' : /intercept/i.test(r) ? 'INT' : /fumble/i.test(r) ? 'Fumble' : /safety/i.test(r) ? 'Safety' : /half/i.test(r) ? 'Half' : /end of game|game/i.test(r) ? 'End' : r)(D.result || ''), plays: D.sPlays ? `${D.sPlays} play${D.sPlays === '1' ? '' : 's'}` : '–', info: [D.sPlays && `${D.sPlays} play${D.sPlays === '1' ? '' : 's'}`, D.sTime, D.sFrom && D.sTo && `${D.sFrom} → ${D.sTo}`].filter(Boolean).join(' · '), here: c._dr === (cc && cc._dr), stripBg: c._dr === (cc && cc._dr) ? '#232321' : '#1c1c1a', label: 'Series ' + D.tNum, stats: `${D.sPlays} play${D.sPlays === '1' ? '' : 's'} · ${D.sYds} yds`, time: D.sTime, result: D.result, resultColor: D.resultColor, full: `${c.team} series ${D.tNum} – ${D.sPlays} plays for ${D.sYds} yds ${D.result}`, teamAb: ((G && G.teams || []).find(x => x.id === D.teamId) || {}).abbr || '', half: (D.q || 1) <= 2 ? 1 : (D.q || 1) <= 4 ? 2 : 3, isDef: D.teamId != null && D.teamId !== this.myTeamId(), ticks: [], n: 0, sep: tl.length ? '1px solid #3a3a37' : 'none', sepPad: tl.length ? gapPx + 'px' : '0' }; tl.push(d); }
+            const tl = []; chainArr.forEach((c, i) => { let d = tl[tl.length - 1]; if (!d || d.key !== c._dr) { const D = c._drv; d = { key: c._dr, ...(sp => ({ spot: sp.txt, spotD: sp.txt ? 'inline' : 'none', plus: !!sp.plus, spotColor: sp.plus ? '#5cc27a' : sp.minus ? '#e0604a' : (c._dr === (cc && cc._dr) ? 'var(--gcfcdc8)' : 'var(--g5a5955)') }))(spotOf(D, c)), color: c.teamColor || 'var(--g3a3a37)', num: String(D.tNum), short: (r => /touchdown/i.test(r) ? 'TD' : /missed|no good|blocked fg/i.test(r) ? 'Missed FG' : /field goal|^fg/i.test(r) ? 'FG' : /punt/i.test(r) ? 'Punt' : /downs/i.test(r) ? 'Downs' : /intercept/i.test(r) ? 'INT' : /fumble/i.test(r) ? 'Fumble' : /safety/i.test(r) ? 'Safety' : /half/i.test(r) ? 'Half' : /end of game|game/i.test(r) ? 'End' : r)(D.result || ''), shortColor: c._dr === (cc && cc._dr) ? D.resultColor : 'var(--g77756f)', numColor: c._dr === (cc && cc._dr) ? 'var(--geceae6)' : 'var(--g5a5955)', statColor: c._dr === (cc && cc._dr) ? 'var(--gcfcdc8)' : 'var(--g77756f)', time: D.sTime || '–', num2: String(D.tNum).padStart(2, '0'), long: (r => /touchdown/i.test(r) ? 'TD' : /missed|no good|blocked fg/i.test(r) ? 'Missed FG' : /field goal|^fg/i.test(r) ? 'FG' : /punt/i.test(r) ? 'Punt' : /downs/i.test(r) ? 'Downs' : /intercept/i.test(r) ? 'INT' : /fumble/i.test(r) ? 'Fumble' : /safety/i.test(r) ? 'Safety' : /half/i.test(r) ? 'Half' : /end of game|game/i.test(r) ? 'End' : r)(D.result || ''), plays: D.sPlays ? `${D.sPlays} play${D.sPlays === '1' ? '' : 's'}` : '–', info: [D.sPlays && `${D.sPlays} play${D.sPlays === '1' ? '' : 's'}`, D.sTime, D.sFrom && D.sTo && `${D.sFrom} → ${D.sTo}`].filter(Boolean).join(' · '), here: c._dr === (cc && cc._dr), stripBg: c._dr === (cc && cc._dr) ? 'var(--g232321)' : 'var(--g1c1c1a)', label: 'Series ' + D.tNum, stats: `${D.sPlays} play${D.sPlays === '1' ? '' : 's'} · ${D.sYds} yds`, time: D.sTime, result: D.result, resultColor: D.resultColor, full: `${c.team} series ${D.tNum} – ${D.sPlays} plays for ${D.sYds} yds ${D.result}`, teamAb: ((G && G.teams || []).find(x => x.id === D.teamId) || {}).abbr || '', half: (D.q || 1) <= 2 ? 1 : (D.q || 1) <= 4 ? 2 : 3, isDef: D.teamId != null && D.teamId !== this.myTeamId(), ticks: [], n: 0, sep: tl.length ? '1px solid var(--g3a3a37)' : 'none', sepPad: tl.length ? gapPx + 'px' : '0' }; tl.push(d); }
               d.n++;
               const y = yn(c), on = i === ci, gr = grade(c, y), s = [c.text, c.detail, c.result, ...(c.segs || []).map(x => x.label), ...(c.outTags || []).map(f => f.label)].filter(x => typeof x === 'string').join(' '), nx = chainArr[i + 1];
               const pen = /^\s*Penalty/i.test(s) || (c.hasPen && !c.showPlayRow), type = /punt/i.test(s) ? 'punt' : /field goal|kickoff|extra point|\bFG\b|\bPAT\b/i.test(s) ? 'kick' : /pass|sack|scramble|intercept|incomplete/i.test(s) ? 'pass' : 'rush';
@@ -2948,17 +2952,17 @@ class Component extends DCLogic {
               if (penUp && bk.up + penUp + 2 > 64) { const k = 62 / (bk.up + penUp); bk.up = Math.max(6, Math.round(bk.up * k)); penUp = Math.max(6, Math.round(penUp * k)); }
               const W = this.wpTable(), wv = W.at[c.key], wp0 = W.prev[c.key], dW = wv != null && wp0 != null ? wv - wp0 : null, wTip = dW != null ? ` · Win ${Math.round(wv * 100)}% (${dW >= 0 ? '+' : ''}${Math.round(dW * 100)})` : '';
               const K = this.keyScore(c, { y, td, to, fd, pen, dn, s, type }), key = K.key, kc = K.good ? '#ffffff' : '#e0604a';
-              const col = fgm || (/extra point|kick attempt|\bPAT\b/i.test(s) && !/kickoff/i.test(s)) ? '#a07ae8' : pen ? '#e3c34a' : type === 'rush' ? '#5cc27a' : type === 'pass' ? '#4a8fe0' : '#5a5955', ico = td ? '★' : to ? '✕' : fd ? '▲' : '';
-              d.hasWp = W.has; d.ticks.push({ _c: c, _y: y, _type: type, _pen: pen, _td: td, _to: to, _fd: fd, _pY: pY, _kick: !!fgm || /extra point|kick attempt|\bPAT\b/i.test(s) || type === 'punt' || type === 'kick', _s: s, i, flagD: this.auditFlags && this.auditFlags[c.key || c.id] ? 'block' : 'none', flagWhy: (this.auditFlags && (this.auditFlags[c.key || c.id] || []).join(' · ')) || '', qn: (() => { const m = this._qMap || (this._qMap = {}); if (!m._g || m._g !== this.state.game) { for (const k in m) delete m[k]; m._g = this.state.game; ((this.state.game && this.state.game.plays) || []).forEach(p => m[p.id] = p.q); } return m[c.key || c.id] || 0; })(), ...this.wpGeom(wv, wp0), numVis: showNums || on || key ? 'visible' : 'hidden', inDrive: d.ticks.length + 1, total: String(c.num || '').replace(/^0+(?=\d)/, ''), hUp: bk.up + 'px', hDn: (bk.dn || 0) + 'px', penUp: penUp + 'px', penDn: penDn + 'px', penUpD: penUp ? 'block' : 'none', penDnD: penDn ? 'block' : 'none',  line: col, rad: '1px', bw: '8px', fill: bk.empty ? 'transparent' : col, edge: bk.empty ? 'inset 0 0 0 1.5px ' + col : 'none', base: '#2e2e2b', ico, star: td ? '★' : '', toD: to && !c.tod ? 'block' : 'none', todD: c.tod ? 'block' : 'none', sackD: /sack/i.test(s) && !to ? 'block' : 'none', chk: !td && fd ? 'block' : 'none', icoColor: td ? '#7ee09a' : to ? '#e0604a' : '#cfcdc8', mark: on ? 'visible' : 'hidden', bg: on ? '#33332f' : 'transparent', fg: on ? '#eceae6' : c.hasClip ? '#77756f' : '#4a4945', fg2: key ? kc : on ? '#ffffff' : '#77756f', ring: key ? 'inset 0 0 0 1px ' + kc : 'none', tip: `#${c.num} · ${c.down || ''} · ${(c.segs || []).map(x => (x.pre ? x.pre + ' ' : '') + x.label).join(' ')} · ${pen ? 'Penalty' : type} · ${bk.k}${pY ? ' + penalty ' + (pY > 0 ? '+' : '') + pY : ''}${gr.label ? ' · ' + gr.label : ''}${key ? ' · Key play' : ''}${wTip}`, down: (e) => { e.preventDefault(); this.tlDrag = true; this._dragMoved = false; this.setCur(i, false, true); }, enter: () => { if (this.tlDrag) { this._dragMoved = true; this.setCur(i, false, true); } } }); });
+              const col = fgm || (/extra point|kick attempt|\bPAT\b/i.test(s) && !/kickoff/i.test(s)) ? '#a07ae8' : pen ? '#e3c34a' : type === 'rush' ? '#5cc27a' : type === 'pass' ? '#4a8fe0' : 'var(--g5a5955)', ico = td ? '★' : to ? '✕' : fd ? '▲' : '';
+              d.hasWp = W.has; d.ticks.push({ _c: c, _y: y, _type: type, _pen: pen, _td: td, _to: to, _fd: fd, _pY: pY, _kick: !!fgm || /extra point|kick attempt|\bPAT\b/i.test(s) || type === 'punt' || type === 'kick', _s: s, i, flagD: this.auditFlags && this.auditFlags[c.key || c.id] ? 'block' : 'none', flagWhy: (this.auditFlags && (this.auditFlags[c.key || c.id] || []).join(' · ')) || '', qn: (() => { const m = this._qMap || (this._qMap = {}); if (!m._g || m._g !== this.state.game) { for (const k in m) delete m[k]; m._g = this.state.game; ((this.state.game && this.state.game.plays) || []).forEach(p => m[p.id] = p.q); } return m[c.key || c.id] || 0; })(), ...this.wpGeom(wv, wp0), numVis: showNums || on || key ? 'visible' : 'hidden', inDrive: d.ticks.length + 1, total: String(c.num || '').replace(/^0+(?=\d)/, ''), hUp: bk.up + 'px', hDn: (bk.dn || 0) + 'px', penUp: penUp + 'px', penDn: penDn + 'px', penUpD: penUp ? 'block' : 'none', penDnD: penDn ? 'block' : 'none',  line: col, rad: '1px', bw: '8px', fill: bk.empty ? 'transparent' : col, edge: bk.empty ? 'inset 0 0 0 1.5px ' + col : 'none', base: 'var(--g2e2e2b)', ico, star: td ? '★' : '', toD: to && !c.tod ? 'block' : 'none', todD: c.tod ? 'block' : 'none', sackD: /sack/i.test(s) && !to ? 'block' : 'none', chk: !td && fd ? 'block' : 'none', icoColor: td ? '#7ee09a' : to ? '#e0604a' : 'var(--gcfcdc8)', mark: on ? 'visible' : 'hidden', bg: on ? 'var(--g33332f)' : 'transparent', fg: on ? 'var(--geceae6)' : c.hasClip ? 'var(--g77756f)' : 'var(--g4a4945)', fg2: key ? kc : on ? '#ffffff' : 'var(--g77756f)', ring: key ? 'inset 0 0 0 1px ' + kc : 'none', tip: `#${c.num} · ${c.down || ''} · ${(c.segs || []).map(x => (x.pre ? x.pre + ' ' : '') + x.label).join(' ')} · ${pen ? 'Penalty' : type} · ${bk.k}${pY ? ' + penalty ' + (pY > 0 ? '+' : '') + pY : ''}${gr.label ? ' · ' + gr.label : ''}${key ? ' · Key play' : ''}${wTip}`, down: (e) => { e.preventDefault(); this.tlDrag = true; this._dragMoved = false; this.setCur(i, false, true); }, enter: () => { if (this.tlDrag) { this._dragMoved = true; this.setCur(i, false, true); } } }); });
             { let pq = null; tl.forEach(d => { d.ticks.forEach(t => { const st0 = t.qn !== pq; t.qLab = st0 && t.qn ? (t.qn <= 4 ? 'Q' + t.qn : 'OT' + (t.qn - 4)) : ''; t.qD = t.qLab ? 'block' : 'none'; t.qPad = st0 && pq != null ? '6px' : '0px'; t.qExt = '0px'; pq = t.qn; }); const lt = d.ticks[d.ticks.length - 1]; if (lt) lt.qExt = '-' + gapPx + 'px'; }); }
             const allMode = st.unit === 'all';
-            tl.forEach(d => { if (allMode && d.isDef) d.stripBg = d.here ? '#30302d' : '#282826'; });
+            tl.forEach(d => { if (allMode && d.isDef) d.stripBg = d.here ? 'var(--g30302d)' : 'var(--g282826)'; });
             const tlRows = allMode ? [1, 2, 3].map(h => ({ label: h === 1 ? '1st' : h === 2 ? '2nd' : 'OT', show: true, drives: tl.filter(d => d.half === h) })).filter(r => r.drives.length) : [{ label: '', show: false, drives: tl }];
             if (this._wantKey) { const wk = this._wantKey; this._wantKey = null; const j = chainArr.findIndex(c => c.key === wk); if (j >= 0 && j !== ci) setTimeout(() => this.setCur(j, true, true), 0); }
             this._ccKey = cc ? cc.key : null; this._chainKeys = chainArr.map(c => c.key || c.id);
-            const unitTabs = [['off', 'Offense'], ['def', 'Defense'], ['st', 'Special teams']].map(([k, label]) => ({ key: k, label, bg: st.unit === k ? '#eceae6' : 'transparent', fg: st.unit === k ? '#161615' : '#9a9893', pick: () => { if (st.unit === k) return; this._wantKey = this._ccKey; this.setState({ unit: k, cur: 0 }); } }));
+            const unitTabs = [['off', 'Offense'], ['def', 'Defense'], ['st', 'Special teams']].map(([k, label]) => ({ key: k, label, bg: st.unit === k ? 'var(--geceae6)' : 'transparent', fg: st.unit === k ? 'var(--g161615)' : 'var(--g9a9893)', pick: () => { if (st.unit === k) return; this._wantKey = this._ccKey; this.setState({ unit: k, cur: 0 }); } }));
             const D0 = cc ? cc._drv : null;
-            const cs = D0 ? { title: 'Series ' + D0.tNum, result: D0.result || '', resultColor: D0.resultColor, stats: `${D0.sPlays} play${D0.sPlays === '1' ? '' : 's'} · ${D0.sYds} yds`, time: D0.sTime, range: `${D0.sFrom} → ${D0.sTo}` } : { title: '', result: '', resultColor: '#eceae6', stats: '', time: '', range: '' };
+            const cs = D0 ? { title: 'Series ' + D0.tNum, result: D0.result || '', resultColor: D0.resultColor, stats: `${D0.sPlays} play${D0.sPlays === '1' ? '' : 's'} · ${D0.sYds} yds`, time: D0.sTime, range: `${D0.sFrom} → ${D0.sTo}` } : { title: '', result: '', resultColor: 'var(--geceae6)', stats: '', time: '', range: '' };
             return { chain: chainArr.map((c, i) => ({ ...c, hasDown: !!(c.down && c.spot), op: i === ci ? '1' : '0.7', fx: 'none', cursor: i === ci ? 'auto' : 'pointer', canSnap: i === ci && !!c.hasClip && !!this.state.snapOk, snapPng: (e) => { e.preventDefault(); e.stopPropagation(); this.savePng(c); }, togglePlay: (e) => { if (i !== (this.state.cur || 0)) return; const v = this.hv; if (!v) return; if (e.shiftKey) { e.preventDefault(); this.spotAt(e); return; } if (v.paused) { const hst = v.parentNode; if (hst && hst._resume) hst._resume(); v._hold = false; v.play().catch(() => {}); } else { v._hold = true; v.pause(); } }, focus: (e) => { if (i === (this.state.cur || 0)) return; e.preventDefault(); e.stopPropagation(); this.setCur(i, true, true); } })), tl, tlRows, unitTabs, unitVal: st.unit || 'all', onUnit: (e) => { const u = unitTabs.find(x => x.key === e.target.value); if (u) u.pick(); }, tlMinH: (this._tlRowsH || 0) + 'px', hasTl: tl.length > 0,  cs, tlGap: gapPx + 'px', tlNum: tickW >= 14 ? '32px' : '20px', hasCur: !!cc, cur: cc || {}, curPos: cc ? `Play ${cc.num} · ${ci + 1} of ${n}` : '',
               stageRef: this.ref('stage', el => { this.stageEl = el; if (el) setTimeout(() => this.syncStage(), 0); }),
               tlRef: this.ref('tl', el => { this.tlEl = el; if (el && !this._tlRO) { this._tlRO = new ResizeObserver(() => { const h = el.firstElementChild ? el.firstElementChild.scrollHeight : 0; if (this.state.unit === 'all' && h > (this._tlRowsH || 0) + 1) { this._tlRowsH = h; this.forceUpdate(); } }); this._tlRO.observe(el); } }),
@@ -2997,25 +3001,25 @@ class Component extends DCLogic {
               stageTime: (e) => { const v = e.currentTarget, c = this._curClip; if (!c) return; if (v.currentTime >= c.end) { if ((this.props.autoAdvance ?? false) && !this.tlDrag && ci < n - 1) this.setCur(ci + 1, true); else v.currentTime = c.start; } } };
           })(),
           _unused: 0,
-          _c2: flat.map((c, i) => ({ ...c, w: ({ s: '240px', m: '400px', l: 'min(720px, calc(100vw - 96px))' })[st.zoom || 'l'], hasPenW: !!c.penW, hasPenY: !!c.penY, notFirst: i > 0, linkColor: i > 0 && flat[i - 1]._dr !== c._dr ? '#77756f' : '#3a3a37', frame: i === act ? '#77756f' : '#2a2a28',
+          _c2: flat.map((c, i) => ({ ...c, w: ({ s: '240px', m: '400px', l: 'min(720px, calc(100vw - 96px))' })[st.zoom || 'l'], hasPenW: !!c.penW, hasPenY: !!c.penY, notFirst: i > 0, linkColor: i > 0 && flat[i - 1]._dr !== c._dr ? 'var(--g77756f)' : 'var(--g3a3a37)', frame: i === act ? 'var(--g77756f)' : 'var(--g2a2a28)',
             desc: c.hasPen && !c.showPlayRow ? [c.penF, c.penW && 'on ' + c.penW, c.penY].filter(Boolean).join(' ') : [c.segs.map(x => (x.pre ? x.pre + ' ' : '') + x.label).join(' ')].filter(Boolean).join(' ') })),
-          bars: flat.map((c, i) => { const y = yn(c); return { h: Math.max(4, Math.round(Math.abs(y) / maxY * 52)) + 'px', color: i === act ? '#e8a35a' : y < 0 ? '#8a4a3c' : c.hasClip ? '#9a9893' : '#4a4945', tip: c.num + ' · ' + (c.down || '') + ' · ' + (y > 0 ? '+' : '') + y + ' yds', go: () => this.goPlay(i) }; }),
+          bars: flat.map((c, i) => { const y = yn(c); return { h: Math.max(4, Math.round(Math.abs(y) / maxY * 52)) + 'px', color: i === act ? '#e8a35a' : y < 0 ? '#8a4a3c' : c.hasClip ? 'var(--g9a9893)' : 'var(--g4a4945)', tip: c.num + ' · ' + (c.down || '') + ' · ' + (y > 0 ? '+' : '') + y + ' yds', go: () => this.goPlay(i) }; }),
           showVid: (e) => { const v = e.currentTarget; if (v.readyState >= 2) v.style.opacity = 1; },
           _hv: (st.src && !this.hv && st.phase !== 'empty' ? setTimeout(() => this.state.src && this.hoverVideo(), 0) : 0, 0),
           hasBugMsg: !!st.bugMsg, bugMsg: st.bugMsg || '',
           rowPad: this.centered() ? 'max(32px, calc(50% - min(360px, 50vw - 48px)))' : '32px',
-          series: (() => { const out = []; chainArr.forEach(c => { let s = out[out.length - 1]; if (!s || s.key !== c._dr) { const d = c._drv; const isOpen = this.isOpen(c._dr); s = { open: isOpen, rot: isOpen ? '90deg' : '0deg', toggle: ((k) => () => this.toggleSeries(k))(c._dr), key: c._dr, label: d.seriesLabel, num: d.tNum, total: d.tTotal, result: d.result, resultColor: d.resultColor, meta: [d.sPlays + ' plays', d.sYds + ' yds', d.sTime, d.sFrom + ' → ' + d.sTo].join(' · '), sum: `${d.sPlays} play${d.sPlays === '1' ? '' : 's'} for ${d.sYds} yd${d.sYds === '1' || d.sYds === '-1' ? '' : 's'}`, hasResult: !!d.result, cards: [] }; out.push(s); } s.cards.push({ ...c, notFirst: s.cards.length > 0, linkColor: '#3a3a37' }); }); return out; })(),
+          series: (() => { const out = []; chainArr.forEach(c => { let s = out[out.length - 1]; if (!s || s.key !== c._dr) { const d = c._drv; const isOpen = this.isOpen(c._dr); s = { open: isOpen, rot: isOpen ? '90deg' : '0deg', toggle: ((k) => () => this.toggleSeries(k))(c._dr), key: c._dr, label: d.seriesLabel, num: d.tNum, total: d.tTotal, result: d.result, resultColor: d.resultColor, meta: [d.sPlays + ' plays', d.sYds + ' yds', d.sTime, d.sFrom + ' → ' + d.sTo].join(' · '), sum: `${d.sPlays} play${d.sPlays === '1' ? '' : 's'} for ${d.sYds} yd${d.sYds === '1' || d.sYds === '-1' ? '' : 's'}`, hasResult: !!d.result, cards: [] }; out.push(s); } s.cards.push({ ...c, notFirst: s.cards.length > 0, linkColor: 'var(--g3a3a37)' }); }); return out; })(),
           barStart: flat.length ? '01' : '', barEnd: flat.length ? String(flat.length).padStart(2, '0') : '',
           chainRef: this.ref('chain', el => { this.chainEl = el; }),
           onChainScroll: (e) => { const el = e.currentTarget; clearTimeout(this.scrollTO); this.scrollTO = setTimeout(() => { const kids = [...el.children].filter(k => k.offsetWidth > 0), cen = this.centered(), x = cen ? el.scrollLeft + el.clientWidth / 2 : el.scrollLeft + 32; let bi = 0, bd = Infinity; kids.forEach((k, i) => { const d = Math.abs((cen ? k.offsetLeft + k.offsetWidth / 2 : k.offsetLeft) - x); if (d < bd) { bd = d; bi = i; } }); if (bi !== (this.state.active || 0)) this.setState({ active: bi }); }, 150); },
           gameName: G && G.teams ? G.teams.map(t => t.name || t.abbr).join(' vs ') : '–',
           chainPad: this.centered() ? 'max(32px, calc(50% - min(550px, (100dvh - 300px) * 0.8889)))' : '32px', snapAlign: this.centered() ? 'center' : 'start',
-          zoomOpts: [['s', '−', 'Small'], ['m', '▢', 'Medium'], ['l', '+', 'Large']].map(([k, l, t]) => ({ label: l, full: t, bg: (st.zoom || 'l') === k ? '#eceae6' : 'transparent', fg: (st.zoom || 'l') === k ? '#161615' : '#9a9893', pick: () => this.setState({ zoom: k }, () => this.goPlay(this.state.active || 0)) })),
-          sideOpts: [['off', 'O', 'Offense'], ['def', 'D', 'Defense'], ['st', 'ST', 'Special teams']].map(([k, l, f]) => ({ label: l, full: f, bg: st.unit === k ? '#eceae6' : 'transparent', fg: st.unit === k ? '#161615' : '#9a9893', pick: () => this.setState({ unit: k, active: 0 }, () => this.chainEl && this.chainEl.scrollTo({ left: 0 })) }))
+          zoomOpts: [['s', '−', 'Small'], ['m', '▢', 'Medium'], ['l', '+', 'Large']].map(([k, l, t]) => ({ label: l, full: t, bg: (st.zoom || 'l') === k ? 'var(--geceae6)' : 'transparent', fg: (st.zoom || 'l') === k ? 'var(--g161615)' : 'var(--g9a9893)', pick: () => this.setState({ zoom: k }, () => this.goPlay(this.state.active || 0)) })),
+          sideOpts: [['off', 'O', 'Offense'], ['def', 'D', 'Defense'], ['st', 'ST', 'Special teams']].map(([k, l, f]) => ({ label: l, full: f, bg: st.unit === k ? 'var(--geceae6)' : 'transparent', fg: st.unit === k ? 'var(--g161615)' : 'var(--g9a9893)', pick: () => this.setState({ unit: k, active: 0 }, () => this.chainEl && this.chainEl.scrollTo({ left: 0 })) }))
         };
       })(),
       showGraph: false,
-      rawList: (st.rawClips || []).map(c => { const tk = c.id + '@' + c.snap.toFixed(1); return { time: this.fmt(c.snap), dur: (c.end - c.start).toFixed(1) + 's', thumbBg: this.thumbUrl(c) ? `url(${this.thumbUrl(c)}) center/cover` : '#1c1c1a', open: () => this.openClip(c.id) }; }),
+      rawList: (st.rawClips || []).map(c => { const tk = c.id + '@' + c.snap.toFixed(1); return { time: this.fmt(c.snap), dur: (c.end - c.start).toFixed(1) + 's', thumbBg: this.thumbUrl(c) ? `url(${this.thumbUrl(c)}) center/cover` : 'var(--g1c1c1a)', open: () => this.openClip(c.id) }; }),
       hasRaw: !!(st.game && (st.rawClips || []).length), rawCount: (st.rawClips || []).length,
       statusTitle: analyzing ? `${this.mode === 'probe' ? 'Finding the game clock' : this.mode === 'gaps' ? 'Filling skipped parts' : this.mode === 'targeted' ? 'Scanning plays' : 'Scanning video'} · ${pct}%` : `Scan complete`,
       statusSub: analyzing ? (() => { const el = this.t0 ? (performance.now() - this.t0) / 1000 : 0; if (this.c0 == null && el > 3) this.c0 = { el, cov: st.curT }; if (this.c0 && el > this.c0.el + 10 && (!this.etaAt || el - this.etaAt > 5)) { const r = (st.curT - this.c0.cov) / (el - this.c0.el); this.rateS = this.rateS ? this.rateS * 0.8 + r * 0.2 : r; this.etaAt = el; this.etaMin = Math.max(1, Math.round((tot - st.curT) / this.rateS / 60)); } const rate = this.rateS || 0; return `${this.fmt(st.curT)} of ${this.fmt(tot)} · ${rate ? Math.round(rate) + '× · ~' + this.etaMin + ' min left' : 'measuring speed…'} · keep this tab open`; })() : `${this.fmt(st.duration)} scanned · saved`,
@@ -3028,7 +3032,7 @@ class Component extends DCLogic {
         return { myTeam: me ? (me.name || me.abbr) : '', myLogoBg: me && me.logo ? `url(${me.logo}) center/contain no-repeat` : 'transparent',
           swapTeam: () => { const o = T.find(t => t.id !== this.myTeamId()); if (o) this.setState({ team: o.id }); } }; })(),
       qtrOpts: [{ label: 'ALL', key: 'all' }].concat([1, 2, 3, 4].concat(groupsAll.map(g => g.q).filter(q => q > 4)).map(q => ({ label: q <= 4 ? 'Q' + q : (q === 5 ? 'OT' : 'OT' + (q - 4)), key: q })))
-        .map(o => ({ ...o, bg: st.qtr === o.key ? '#eceae6' : 'transparent', fg: st.qtr === o.key ? '#161615' : '#cfcdc8', pick: () => this.setState({ qtr: o.key }) })),
+        .map(o => ({ ...o, bg: st.qtr === o.key ? 'var(--geceae6)' : 'transparent', fg: st.qtr === o.key ? 'var(--g161615)' : 'var(--gcfcdc8)', pick: () => this.setState({ qtr: o.key }) })),
       countTxt: `${shown} plays` + (hasVideo ? ` · ${withClip} with clips` : ''),
       groups, noPlays: groups.length === 0,
       emptyMsg: st.gameLoading ? 'Loading plays…' : st.gameError ? st.gameError : G ?'No plays match these filters.' : hasVideo ? 'Plays appear here as they are found.' : 'Drop a game video to start.',
