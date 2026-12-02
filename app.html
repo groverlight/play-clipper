@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Play Clipper</title>
-<meta name="pc-build" content="1796216232">
+<meta name="pc-build" content="1796216240">
 <script src="./vendor/react.production.min.js"></script>
 <script src="./vendor/react-dom.production.min.js"></script>
 <script src="./support.js"></script>
@@ -253,8 +253,8 @@ input::placeholder{color:var(--g8b8984)}
 <div style="flex:none;display:flex;gap:4px;padding:16px 24px 8px">
   <sc-for list="{{ unitTabs2 }}" as="u" hint-placeholder-count="3"><button onClick="{{ u.pick }}" style="height:32px;padding:0 16px;border:none;border-radius:6px;background:{{ u.bg }};color:{{ u.fg }};font-size:13px;line-height:18px;font-weight:{{ u.fw }};cursor:pointer" style-hover="color:var(--geceae6)">{{ u.label }}</button></sc-for>
 </div>
-<div style="flex:none;margin:0 24px;border:1px solid var(--g2f2f2c);border-radius:12px;overflow:hidden;background:var(--g191917)"><div ref="{{ tlRef }}" style="flex:none;overflow-x:auto;overflow-y:hidden;padding:12px 16px 8px;scrollbar-width:none;overscroll-behavior-x:contain">
-  <div style="display:flex;gap:16px;width:max-content;height:152px;user-select:none">
+<div ref="{{ tlRef }}" style="flex:none;overflow-x:auto;overflow-y:hidden;padding:0 24px;scrollbar-width:none;overscroll-behavior-x:contain">
+  <div style="display:flex;gap:16px;width:max-content;height:156px;user-select:none">
     <sc-for list="{{ drives }}" as="d" hint-placeholder-count="6">
       <sc-if value="{{ d.qDiv }}" hint-placeholder-val="{{ false }}"><div style="flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;height:152px"><span class="caps" style="height:24px;display:flex;align-items:center;color:var(--g8b8984);white-space:nowrap">{{ d.qLab }}</span><sc-if value="{{ d.qLine }}" hint-placeholder-val="{{ true }}"><span style="flex:1;width:1px;background:var(--g3a3a37)"></span></sc-if></div></sc-if>
       <div style="flex:none;display:flex;flex-direction:column;gap:4px;min-width:72px">
@@ -284,7 +284,7 @@ input::placeholder{color:var(--g8b8984)}
       </div>
     </sc-for>
   </div>
-</div></div>
+</div>
 
 <sc-if value="{{ hasOpen }}" hint-placeholder-val="{{ false }}">
 <div onClick="{{ closeOpen }}" style="position:fixed;inset:0;background:rgba(12,12,11,.92);display:flex;align-items:center;justify-content:center;z-index:50;padding:32px">
