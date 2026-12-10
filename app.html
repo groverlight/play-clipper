@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Play Clipper</title>
-<meta name="pc-build" content="1796216240">
+<meta name="pc-build" content="1796868163">
 <script src="./vendor/react.production.min.js"></script>
 <script src="./vendor/react-dom.production.min.js"></script>
 <script src="./support.js"></script>
@@ -1962,6 +1962,13 @@ class Component extends DCLogic {
     // no clip opens on a crowd / close-up / graphic: if the first frames aren't the field, start where the field shot begins (before the snap)
     const S = this.samples || [], ST = this._ssT && this._ssT.length === S.length ? this._ssT : (this._ssT = S.map(x => x.t));
     const fieldAt = (t) => { let lo = 0, hi = ST.length; while (lo < hi) { const m = (lo + hi) >> 1; if (ST[m] < t) lo = m + 1; else hi = m; } const w = S.slice(lo, lo + 5); return w.length ? w.reduce((a, x) => a + x.g, 0) / w.length >= 0.4 : true; };
+    // a snap with no scoreboard anywhere around it is on a break / replay / graphic, never the play: re-place it where the clock next starts from its time after the previous clip (clockStart back-solves when the start itself is hidden). FSU offense 12 (Q1 3:24, first play after a turnover on downs) sat on the break 220s before the snap
+    { const seen = (t) => { for (let k = -3; k <= 3; k++) { const r = this.bug[this.bkey(Math.round(t + k))]; if (r && r.s != null) return true; } return false; };
+      const ordB = fin.map((c, i) => [i, idx[c.id] ?? 1e9]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+      for (let k = 0; k < ordB.length; k++) { const i = ordB[k], c = fin[i], pk = P[c.id]; if (c.est || !pk || pk.pat || /kickoff|extra point/i.test(pk.type || '') || seen(c.snap)) continue;
+        let pv = null, nx = null; for (let j = k - 1; j >= 0; j--) if (!fin[ordB[j]].est) { pv = fin[ordB[j]]; break; } for (let j = k + 1; j < ordB.length; j++) if (!fin[ordB[j]].est) { nx = fin[ordB[j]]; break; }
+        const from = pv ? pv.snap + 6 : 0, to = nx && nx.snap > from + 12 ? nx.snap - 6 : from + 900, w = this.clockStart(pk, from, to);
+        if (w != null && seen(w) && !fin.some((o, jj) => jj !== i && !o.est && Math.abs(o.snap - w) < 6)) fin[i] = this.reclip(c, w); } }
     // the clock is stopped at the placed snap and starts from that same value a few seconds later → the snap is THAT start (a stopped clock starts on the snap; an incomplete pass would keep it stopped well past 10s). Clemson offense 23 (Q2 6:07): snap 5s early on the set, clip ended right after the real snap
     { const rd = (t) => { const r = this.bug[this.bkey(Math.round(t))]; return r && r.s != null && (r.q == null) ? r : (r && r.s != null ? r : null); };
       for (let i = 0; i < fin.length; i++) { const c = fin[i], pk = P[c.id]; if (c.est || !pk || pk.pat || pk.clkEnd || /kickoff|punt|extra point|field goal/i.test((pk.type || '') + ' ' + ((pk.sum && pk.sum.result) || ''))) continue;
